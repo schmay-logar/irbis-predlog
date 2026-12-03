@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O podjetju – IRBIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Urbanist:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15171b;--ink-2:#4d525b;--muted:#767a82;
+  --bg:#fff;--s1:#f6f6f5;--s2:#eeeeec;--line:rgba(21,23,27,.1);--line-2:rgba(21,23,27,.18);
+  --red:#D82129;--red-d:#b5181f;--red-l:#fdeeee;
+  --dark:#111317;--dark-2:#1b1e24;--on-dark:#eceef1;--on-dark-2:#a3a8b1;--line-d:rgba(255,255,255,.12);
+  --ok:#1c7c54;
+  --r-c:8px;--r-card:12px;--r-p:16px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sh:0 1px 2px rgba(21,23,27,.06),0 8px 24px rgba(21,23,27,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{font:400 16px/1.55 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Urbanist','DM Sans',sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.12}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:var(--r-c);z-index:200}.skip:focus{left:8px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-c);border:1px solid transparent;font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#2a2d33}
+.btn-line{border-color:var(--line-2);background:var(--bg)}.btn-line:hover{border-color:var(--ink)}
+.btn-ghost-d{border-color:var(--line-d);color:var(--on-dark)}.btn-ghost-d:hover{border-color:#fff}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--s2)}
+.btn-sm{height:36px;padding:0 14px;font-size:14px}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:500;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color .15s var(--ease)}
+.link:hover{border-color:var(--ink)}
+
+/* notice + utility */
+.notice{background:var(--ink);color:var(--on-dark);font-size:14px}
+.notice .wrap{display:flex;align-items:center;gap:12px;min-height:40px}
+.notice b{font-weight:500;color:#fff}
+.notice a{border-bottom:1px solid var(--line-d)}
+.notice button{margin-left:auto;background:none;border:0;color:var(--on-dark-2);cursor:pointer;width:28px;height:28px;font-size:18px;line-height:1}
+.util{border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.util .wrap{display:flex;align-items:center;gap:24px;min-height:40px}
+.util .perks{display:flex;gap:24px}
+.util .perks span{display:flex;align-items:center;gap:8px}
+.util .perks svg{width:16px;height:16px}
+.util nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+.util a:hover{color:var(--ink)}
+.util .b2b{color:var(--ink);font-weight:500;display:flex;gap:6px;align-items:center}
+
+/* header */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:76px}
+.logo img{height:48px;width:auto}
+.shopbtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:var(--r-c);background:var(--red);color:#fff;border:0;font-weight:500;cursor:pointer}
+.shopbtn:hover{background:var(--red-d)}
+.search{flex:1;position:relative;max-width:560px}
+.search input{width:100%;height:44px;border-radius:var(--r-c);border:1px solid var(--line-2);background:var(--s1);padding:0 44px 0 40px}
+.search input:focus{outline:none;border-color:var(--ink);background:#fff}
+.search svg{position:absolute;left:12px;top:13px;color:var(--muted)}
+.search kbd{position:absolute;right:10px;top:10px;font:400 12px 'DM Mono',monospace;color:var(--muted);border:1px solid var(--line-2);border-radius:4px;padding:2px 6px;background:#fff}
+.quick{display:flex;gap:20px;font-weight:500;font-size:15px}
+.quick a{padding:4px 0;border-bottom:1px solid transparent}.quick a:hover{border-color:var(--ink)}
+.quick .qs{color:var(--red)}
+.acts{display:flex;gap:4px;margin-left:auto}
+.act{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:var(--r-c);background:none;border:0;cursor:pointer;font-size:14.5px;font-weight:500;position:relative}
+.act:hover{background:var(--s1)}
+.act .n{font:500 11px 'DM Mono',monospace;background:var(--ink);color:#fff;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.burger{display:none}
+/* mega */
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease),visibility .18s}
+.mega.on{opacity:1;visibility:visible;transform:none}
+.mega .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;padding-top:28px;padding-bottom:32px}
+.mega h4{font-size:15px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.mega h4 img{width:28px;height:28px;object-fit:contain}
+.mega ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.mega li a:hover{color:var(--red)}
+
+/* hero */
+.hero{background:var(--s1);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:56px}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);margin-bottom:20px}
+.tagline i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+h1{font-size:clamp(38px,4.6vw,64px);letter-spacing:-.025em;line-height:1.02}
+h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--ink-2);font-size:17px;max-width:54ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.slider{position:relative;border-radius:var(--r-p);overflow:hidden;background:var(--s2);aspect-ratio:1536/819;box-shadow:var(--sh)}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s var(--ease)}
+.slider img.on{opacity:1}
+.sctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.sctl .cap{font-size:14px;color:var(--ink-2);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sctl .cap b{font-weight:500;color:var(--ink)}
+.dots{display:flex;gap:6px}
+.dots button{width:24px;height:4px;border-radius:2px;border:0;background:var(--line-2);cursor:pointer;padding:0}
+.dots button.on{background:var(--ink)}
+.arr{width:36px;height:36px;border-radius:var(--r-c);border:1px solid var(--line-2);background:#fff;cursor:pointer;display:grid;place-items:center}
+.arr:hover{border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.facts div{padding:20px 0 24px}
+.facts div+div{padding-left:32px;border-left:1px solid var(--line)}
+.facts b{display:block;font:600 20px 'Urbanist';letter-spacing:-.01em}
+.facts span{font-size:14px;color:var(--ink-2)}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-1px;padding:32px 0 0}
+.door{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.door:hover{border-color:var(--ink)}
+.door .k{font:400 12.5px 'DM Mono',monospace;color:var(--muted)}
+.door h3{font-size:22px}
+.door p{color:var(--ink-2);font-size:15px;flex:1}
+.door .go{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;margin-top:8px}
+.door.b2{background:var(--ink);color:#fff;border-color:var(--ink)}
+.door.b2 p,.door.b2 .k{color:var(--on-dark-2)}
+.door.b2:hover{background:#22252b}
+.door.b1 .go{color:var(--red)}
+
+/* sections */
+section{padding:88px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sh .ey{font-size:14px;color:var(--ink-2);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.sh .ey i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--red)}
+.sh p{color:var(--ink-2);max-width:60ch;margin-top:12px}
+
+/* wizard */
+.wiz{background:var(--s1);border-block:1px solid var(--line)}
+.wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.wtab{height:40px;padding:0 16px;border-radius:var(--r-c);border:1px solid var(--line-2);background:#fff;cursor:pointer;font-weight:500;font-size:15px;display:flex;gap:8px;align-items:center;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
+.wtab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.stage{position:relative}
+.scene{position:relative;border-radius:var(--r-p);overflow:hidden;background:#eef0f2;aspect-ratio:5/3;border:1px solid var(--line)}
+.scene>svg,.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #fff;background:var(--red);cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:background-color .15s var(--ease),transform .15s var(--ease);font:500 12px 'DM Mono',monospace;color:#fff}
+.pin:hover{transform:scale(1.1)}
+.pin.on{background:var(--ink)}
+.pin::after{content:attr(data-label);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:#fff;font:500 13px 'DM Sans';padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.pin:hover::after,.pin:focus-visible::after{opacity:1}
+.scap{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:6px;padding:6px 10px;font-size:13px;color:var(--ink-2)}
+.askrow{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:16px}
+.askrow label{font-size:14px;color:var(--ink-2);display:block;margin-bottom:8px}
+.askrow form{display:flex;gap:8px}
+.askrow input{flex:1;min-width:0;height:44px;border-radius:var(--r-c);border:1px solid var(--line-2);padding:0 14px;background:var(--s1)}
+.askrow input:focus{outline:none;border-color:var(--ink);background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{height:32px;padding:0 12px;border-radius:var(--r-c);border:1px solid var(--line-2);background:#fff;font-size:14px;cursor:pointer;transition:border-color .15s var(--ease)}
+.chip:hover{border-color:var(--ink)}
+.aireply{font-size:14px;color:var(--ink-2);margin-top:12px;display:flex;gap:8px;align-items:flex-start}
+.aireply .mono{font-size:12px;border:1px solid var(--line-2);border-radius:4px;padding:1px 6px;color:var(--ink)}
+.sol{background:#fff;border:1px solid var(--line);border-radius:var(--r-p);padding:24px;display:flex;flex-direction:column}
+.sol .where{font-size:13.5px;color:var(--muted)}
+.sol h3{font-size:24px;margin:6px 0 10px}
+.sol .why{color:var(--ink-2);font-size:15px}
+.sol h4{font:500 13.5px 'DM Sans';color:var(--muted);margin:20px 0 8px;letter-spacing:0}
+.prow{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.prow .im{width:56px;height:56px;border-radius:var(--r-c);background:var(--s1);display:grid;place-items:center;overflow:hidden}
+.prow .im img{max-width:44px;max-height:48px;mix-blend-mode:multiply}
+.prow b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.prow small{color:var(--muted);font-size:13px}
+.code{font:500 11.5px 'DM Mono',monospace;border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;color:var(--ink-2);margin-right:6px}
+.sol .foot{margin-top:auto;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.sol .foot .btn{flex:1}
+.demo{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* shop */
+.perkrow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:32px}
+.perkrow div{display:flex;gap:12px;align-items:center;padding:16px 20px}
+.perkrow div+div{border-left:1px solid var(--line)}
+.perkrow b{display:block;font-weight:500;font-size:15px}
+.perkrow span{font-size:13.5px;color:var(--ink-2)}
+.perkrow svg{width:22px;height:22px;color:var(--ink-2)}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:24px}
+.cat{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;cursor:pointer;text-align:left;font-weight:500;font-size:14.5px;line-height:1.25;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.cat img{width:40px;height:40px;object-fit:contain;flex:none}
+.cat:hover{border-color:var(--ink)}
+.cat[aria-selected="true"]{border-color:var(--ink);background:var(--s1);box-shadow:inset 0 -2px 0 var(--red)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;overflow:hidden;transition:border-color .15s var(--ease)}
+.card:hover{border-color:var(--line-2)}
+.card .ph{position:relative;aspect-ratio:1;background:var(--s1);display:grid;place-items:center;padding:20px}
+.card .ph img{position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px);object-fit:contain;mix-blend-mode:multiply}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:500 12px 'DM Mono',monospace;padding:3px 7px;border-radius:4px}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:500 15px/1.35 'DM Sans';letter-spacing:0;flex:1}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font:600 19px 'Urbanist'}
+.price s{color:var(--muted);font-size:14px}
+.price small{color:var(--muted);font-size:12.5px;width:100%}
+.card .btn{width:100%}
+.card .btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.more{display:flex;justify-content:center;margin-top:32px}
+
+/* sale */
+.sale{background:var(--s1);border-block:1px solid var(--line)}
+.sale .until{font:400 13px 'DM Mono',monospace;color:var(--ink-2);border:1px solid var(--line-2);border-radius:4px;padding:4px 8px;background:#fff}
+
+/* b2b */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.split p{color:var(--ink-2);margin-top:16px;max-width:58ch}
+.inds{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.inds span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line-2);border-radius:var(--r-c);font-size:14px}
+.pic{border-radius:var(--r-p);overflow:hidden;background:var(--s2);aspect-ratio:16/10}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.tri div{padding:20px 0 0}
+.tri div+div{padding-left:32px;border-left:1px solid var(--line)}
+.tri b{display:block;font:600 22px 'Urbanist';letter-spacing:-.01em}
+.tri span{font-size:14.5px;color:var(--ink-2)}
+
+/* production */
+.prod{background:var(--dark);color:var(--on-dark)}
+.prod .sh .ey,.prod .split p{color:var(--on-dark-2)}
+.prod .tri{border-color:var(--line-d)}
+.prod .tri div+div{border-color:var(--line-d)}
+.prod .tri span{color:var(--on-dark-2)}
+.prod .tri b{font-size:clamp(28px,3vw,40px);color:#fff}
+.prod .pic{background:var(--dark-2)}
+.pl{margin-top:48px;border:1px solid var(--line-d);border-radius:var(--r-card);padding:24px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--dark-2)}
+.pl h3{font-size:22px;color:#fff}
+.pl p{color:var(--on-dark-2);font-size:15px;margin-top:4px}
+
+/* news */
+.news{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+.feat{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.feat .im{aspect-ratio:16/8;background:var(--s2)}
+.feat .im img{width:100%;height:100%;object-fit:cover}
+.feat .bd{padding:24px}
+.feat h3{font-size:26px;margin:8px 0}
+.feat p{color:var(--ink-2)}
+.date{font:400 13px 'DM Mono',monospace;color:var(--muted)}
+.nlist{display:grid;align-content:start}
+.nitem{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.nitem:first-child{border-top:0;padding-top:0}
+.nitem .im{aspect-ratio:3/2;border-radius:var(--r-c);overflow:hidden;background:var(--s2)}
+.nitem .im img{width:100%;height:100%;object-fit:cover}
+.nitem h3{font:500 17px/1.3 'Urbanist';margin:4px 0}
+.nitem p{font-size:14px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nitem:hover h3,.feat:hover h3{text-decoration:underline;text-underline-offset:3px}
+
+/* contact */
+.contact{background:var(--s1);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px}
+.cinfo{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.cinfo div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cinfo dt{color:var(--muted)}
+form.inq{background:#fff;border:1px solid var(--line);border-radius:var(--r-p);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.inq .full{grid-column:1/-1}
+form.inq label{display:grid;gap:6px;font-size:14px;font-weight:500}
+form.inq label i{font-style:normal;color:var(--red)}
+form.inq label>span{display:block}
+form.inq input,form.inq textarea{height:44px;border-radius:var(--r-c);border:1px solid var(--line-2);padding:0 12px;background:#fff;width:100%}
+form.inq textarea{height:112px;padding:10px 12px;resize:vertical}
+form.inq input:focus,form.inq textarea:focus{outline:none;border-color:var(--ink)}
+form.inq .err{border-color:var(--red)}
+form.inq small{color:var(--red);font-weight:400;min-height:0}
+.okmsg{background:#e8f5ee;color:#14573b;border-radius:var(--r-c);padding:14px 16px;font-weight:500}
+
+/* footer */
+footer{background:var(--dark);color:var(--on-dark-2);padding:64px 0 24px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1.2fr repeat(3,1fr);gap:32px}
+footer h4{color:#fff;font:500 15px 'DM Sans';letter-spacing:0;margin-bottom:12px}
+footer ul{list-style:none;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .logo img{filter:brightness(0) invert(1);height:48px;margin-bottom:16px}
+footer .soc{display:flex;gap:16px;margin-top:16px}
+footer .legal{border-top:1px solid var(--line-d);margin-top:40px;padding-top:20px;font-size:13px}
+
+/* toast + notes */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);opacity:0;background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r-c);font-weight:500;font-size:14.5px;transition:opacity .2s var(--ease),transform .2s var(--ease);z-index:90;max-width:90vw;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.notesbtn{position:fixed;right:16px;bottom:16px;z-index:80;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-c);height:40px;padding:0 14px;font-size:14px;font-weight:500;cursor:pointer;box-shadow:var(--sh);display:flex;gap:8px;align-items:center}
+.notesbtn i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+body.notes .notesbtn i{background:var(--red)}
+.uxn{display:none}
+body.notes .uxn{display:flex;gap:12px;align-items:flex-start;background:#fffbe8;border:1px solid #e6d58a;color:#4a4220;border-radius:var(--r-c);padding:12px 16px;font-size:14px;line-height:1.45;margin-bottom:24px;max-width:860px}
+.uxn b{font:500 12px 'DM Mono',monospace;background:#4a4220;color:#fffbe8;border-radius:4px;padding:2px 6px;flex:none;margin-top:1px}
+
+@media(max-width:1180px){
+  .quick{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .mega .wrap{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .wrap{padding:0 16px}
+  section{padding:56px 0}
+  .util .perks span:nth-child(n+2),.util nav a:not(.b2b){display:none}
+  .bar{height:auto;flex-wrap:wrap;gap:8px 12px;padding:10px 16px}
+  .logo img{height:40px}
+  .shopbtn span{display:none}
+  .shopbtn{padding:0 12px;order:-1}
+  .search{order:5;flex-basis:100%;max-width:none}
+  .search kbd{display:none}
+  .act span.l{display:none}
+  .hero .hg{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px;padding-bottom:32px}
+  h1{font-size:36px}
+  .card .btn svg{display:none}
+  .card .btn{padding:0 8px}
+  .facts{grid-template-columns:1fr}
+  .facts div{padding:14px 0}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .doors{grid-template-columns:1fr;padding-top:24px}
+  .wgrid,.split,.cgrid,.news{grid-template-columns:minmax(0,1fr);gap:24px}
+  .split .pic{order:-1}
+  .perkrow{grid-template-columns:1fr 1fr}
+  .perkrow div+div{border-left:0}
+  .perkrow div:nth-child(even){border-left:1px solid var(--line)}
+  .perkrow div:nth-child(n+3){border-top:1px solid var(--line)}
+  .cats{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .cat{flex:none;width:200px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .card .ph img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}.card .bd{padding:12px}
+  .tri{grid-template-columns:1fr;margin-top:32px}
+  .tri div+div{padding-left:0;border-left:0}
+  .tri div{padding:14px 0;border-bottom:1px solid var(--line)}
+  .prod .tri div{border-color:var(--line-d)}
+  .mega .wrap{grid-template-columns:1fr 1fr;max-height:70vh;overflow:auto}
+  footer .cols{grid-template-columns:1fr 1fr}
+  form.inq{grid-template-columns:1fr;padding:20px}
+  .nitem{grid-template-columns:96px 1fr}
+  .pin{width:26px;height:26px;margin:-13px 0 0 -13px}
+  .askrow form{flex-wrap:wrap}.askrow form .btn{width:100%}
+}
+
+/* ===== v2 ===== */
+.bar{height:72px}
+.search{max-width:none}
+.navrow{display:flex;align-items:center;gap:4px;height:52px;border-top:1px solid var(--line)}
+.navrow a{height:36px;padding:0 12px;border-radius:var(--r-c);display:flex;align-items:center;font-weight:500;font-size:15px;white-space:nowrap}
+.navrow a:hover{background:var(--s1)}
+.navrow .shopbtn{height:36px;margin-right:8px;flex:none}
+.navrow .sp{margin-left:auto}
+.navrow .qs{color:var(--red)}
+.hpic{position:relative;border-radius:var(--r-p);overflow:hidden;background:var(--s2);aspect-ratio:3/2;box-shadow:var(--sh);margin:0}
+.hpic img{width:100%;height:100%;object-fit:cover}
+.hpic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:6px;padding:6px 10px;font:400 12.5px 'DM Mono',monospace;color:var(--ink)}
+.facts.f4{grid-template-columns:repeat(4,1fr)}
+.facts.f4 b{font-size:24px}
+.promo{border-bottom:1px solid var(--line);background:#fff}
+.promo .wrap{display:flex;align-items:center;gap:16px;min-height:72px;padding-top:10px;padding-bottom:10px}
+.promo img{width:96px;height:52px;object-fit:cover;border-radius:6px;flex:none}
+.promo .tg{font:500 12px 'DM Mono',monospace;background:var(--red);color:#fff;border-radius:4px;padding:3px 7px;flex:none}
+.promo p{flex:1;font-size:15px;color:var(--ink-2)}
+.promo p b{color:var(--ink);font-weight:500}
+.tight{padding:64px 0}
+.ctiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ctile{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;cursor:pointer;transition:border-color .15s var(--ease)}
+.ctile:hover{border-color:var(--ink)}
+.ctile img{width:48px;height:48px;object-fit:contain}
+.ctile b{font:600 17px/1.2 'Urbanist';margin-top:4px}
+.ctile span{font-size:13.5px;color:var(--ink-2);line-height:1.45;flex:1}
+.ctile em{font-style:normal;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:4px}
+.ctile em svg{width:16px;height:16px}
+.perkrow{margin:24px 0 0}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.ptab{height:36px;padding:0 14px;border-radius:var(--r-c);border:1px solid var(--line-2);background:#fff;font-size:14.5px;font-weight:500;cursor:pointer;white-space:nowrap;flex:none}
+.ptab:hover{border-color:var(--ink)}
+.ptab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ptab.s{color:var(--red)}
+.ptab.s[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ben{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--line)}
+.ben div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.ben b{display:block;font-weight:500;font-size:15.5px}
+.ben span{font-size:14px;color:var(--ink-2)}
+.pcard{border:1px solid var(--line);border-radius:var(--r-p);overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.pcard .im{aspect-ratio:16/6;background:var(--s2)}
+.pcard .im img{width:100%;height:100%;object-fit:cover}
+.pcard .in{padding:24px}
+.pcard .hd{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.pcard h3{font-size:20px}
+.pcard .row{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.pcard .row>div{flex:1;min-width:0}
+.pcard .row b{display:block;font-weight:500;font-size:15px}
+.pcard .row small{color:var(--muted);font-size:13px}
+.qo{padding:14px 0;border-top:1px solid var(--line)}
+.qo label{display:block;font-weight:500;font-size:15px;margin-bottom:8px}
+.qo div{display:flex;gap:8px}
+.qo input{height:36px;border:1px solid var(--line-2);border-radius:var(--r-c);padding:0 12px;min-width:0;background:var(--s1)}
+.qo input:focus{outline:none;border-color:var(--ink);background:#fff}
+.qo .c{flex:1}.qo .q{width:64px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.pgrid p{color:var(--on-dark-2);margin-top:16px;max-width:58ch}
+.bign{display:grid;border-top:1px solid var(--line-d)}
+.bign div{display:flex;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--line-d)}
+.bign b{font:600 clamp(36px,4.4vw,60px)/1 'Urbanist';color:#fff;letter-spacing:-.02em;min-width:5.4em}
+.bign span{color:var(--on-dark-2);font-size:15px}
+.slots{display:none}
+body.notes .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.slots div{border:1px dashed #8b8243;border-radius:var(--r-c);padding:16px;font-size:13.5px;color:#d9cf8f;min-height:72px}
+.nstrip{display:grid;grid-template-columns:160px repeat(3,1fr);gap:32px;align-items:start}
+.nstrip h2{font-size:24px}
+.nstrip a.n{display:block;border-top:1px solid var(--line);padding-top:12px}
+.nstrip a.n b{display:block;font:500 17px/1.3 'Urbanist';margin-top:4px}
+.nstrip a.n:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1180px){.ctiles{grid-template-columns:repeat(3,1fr)}.navrow .sp,.navrow .sp~a{display:none}}
+@media(max-width:900px){
+  .bar{height:auto}
+  .navrow{overflow-x:auto;scrollbar-width:none;height:48px;padding:0 16px}
+  .shopbtn span{display:inline}
+  .shopbtn{order:0}
+  .facts.f4{grid-template-columns:1fr 1fr;column-gap:16px}
+  .facts.f4 div:nth-child(2){border-top:0}
+  .facts.f4 b{font-size:20px}
+  .ctiles{grid-template-columns:1fr 1fr;gap:8px}
+  .ctile{padding:14px}.ctile span{display:none}
+  .ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .promo img{display:none}.promo .wrap{flex-wrap:wrap;gap:8px 12px}.promo p{flex-basis:70%}
+  .ben{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .bign div{flex-direction:column;gap:4px}.bign b{min-width:0}
+  .nstrip{grid-template-columns:1fr;gap:16px}
+  body.notes .slots{grid-template-columns:1fr 1fr}
+  .tight{padding:40px 0}
+}
+
+/* ===== v3 ===== */
+.notice{background:#0a0b0d}
+.btn-ink{background:var(--dark)}.btn-ink:hover{background:var(--dark-2)}
+.btn-lg{height:52px;padding:0 24px;font-size:16px}
+.btn svg.go{transition:transform .2s var(--ease)}
+.btn:hover svg.go{transform:translateX(3px)}
+h2{font-size:clamp(30px,3.6vw,50px)}
+.sh .ey{font-family:'DM Mono',monospace;font-size:13px}
+.navrow .qs{gap:8px}
+.navrow .qs .n{font:500 11px 'DM Mono',monospace;background:var(--red);color:#fff;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.tg{font:500 12px 'DM Mono',monospace;background:var(--red);color:#fff;border-radius:4px;padding:3px 7px}
+.save{font-style:normal;color:var(--red-d);font-weight:500}
+
+/* hero */
+.hero3{position:relative;background:var(--dark);color:#fff;overflow:hidden}
+.hero3 .bg{position:absolute;inset:0}
+.hero3 .bg img{width:100%;height:100%;object-fit:cover;object-position:75% center}
+.hero3 .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,23,.84) 0%,rgba(17,19,23,.62) 38%,rgba(17,19,23,.14) 70%,rgba(17,19,23,.26) 100%)}
+.hero3 .hw{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:152px;min-height:660px}
+.hero3 .tagline{color:#c5d0dc;font-family:'DM Mono',monospace;font-size:13px}
+.hero3 h1{font-size:clamp(40px,5.4vw,80px);color:#fff;line-height:1}
+.hero3 h1 em{color:#ff4d55}
+.hero3 .lead{color:#c5d0dc;font-size:18px;max-width:50ch}
+.hero3 .btn-ghost-d{border-color:rgba(255,255,255,.4)}
+.checks{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:32px;font-size:14.5px;color:#c5d0dc}
+.checks span{display:flex;align-items:center;gap:8px}
+.checks svg{width:16px;height:16px;color:#fff}
+.hdeal{background:#fff;color:var(--ink);border-radius:var(--r-p);padding:20px;box-shadow:0 24px 64px rgba(0,0,0,.4)}
+.hdeal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.hdeal .left{font:400 12.5px 'DM Mono',monospace;color:var(--ink-2)}
+.hdeal .ph{position:relative;aspect-ratio:4/3;background:var(--s1);border-radius:var(--r-card);overflow:hidden}
+.hdeal .ph img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;mix-blend-mode:multiply}
+.hdeal .ph .badge{font-size:14px;padding:4px 9px}
+.hdeal h3{font:500 17px/1.3 'DM Sans';letter-spacing:0;margin:14px 0 6px}
+.hdeal .price b{font-size:28px}
+.hdeal .btn{width:100%;margin-top:14px}
+.hdeal .all{display:flex;justify-content:center;gap:6px;align-items:center;font-size:14px;font-weight:500;margin-top:12px;color:var(--ink-2)}
+.hdeal .all:hover{color:var(--ink)}
+.hdeal .all svg{width:16px;height:16px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.hero3 .hw>div:first-child>*{animation:up .7s var(--ease) both}
+.hero3 .hw>div:first-child>*:nth-child(2){animation-delay:.08s}
+.hero3 .hw>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero3 .hw>div:first-child>*:nth-child(4){animation-delay:.24s}
+.hero3 .hw>div:first-child>*:nth-child(5){animation-delay:.32s}
+.hdeal{animation:up .8s var(--ease) .3s both}
+.dock{position:relative;z-index:2;margin-top:-72px}
+.dock .in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--r-p);box-shadow:var(--sh);border:1px solid var(--line)}
+.dock .in div{padding:28px 32px}
+.dock .in div+div{border-left:1px solid var(--line)}
+.dock b{display:block;font:600 clamp(28px,3vw,42px)/1 'Urbanist';letter-spacing:-.02em}
+.dock span{font-size:14.5px;color:var(--ink-2);display:block;margin-top:8px}
+
+/* deals */
+.deal{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;align-items:stretch}
+.dpanel{background:var(--red);color:#fff;border-radius:var(--r-p);padding:32px;display:flex;flex-direction:column}
+.dpanel .k{font:500 13px 'DM Mono',monospace;opacity:.9}
+.dpanel .big{font:600 clamp(80px,9.5vw,144px)/.86 'Urbanist';letter-spacing:-.05em;margin:20px 0 16px;white-space:nowrap}
+.dpanel .big small{font-size:.3em;letter-spacing:0;display:block;font-weight:500;margin-bottom:10px;line-height:1.2}
+.dpanel p{font-size:15.5px;opacity:.94;max-width:32ch}
+.cd{display:flex;gap:8px;margin:24px 0}
+.cd div{background:rgba(0,0,0,.2);border-radius:var(--r-c);width:60px;padding:10px 0 8px;text-align:center}
+.cd b{display:block;font:500 22px/1 'DM Mono',monospace}
+.cd small{font-size:11.5px;opacity:.85}
+.dpanel .btn{margin-top:auto;align-self:flex-start}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{scroll-snap-align:start}
+.arrs{display:flex;gap:8px}
+.card{transition:border-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+
+/* production */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px}
+.steps div{padding:24px 24px 0 0;position:relative;border-top:1px solid var(--line-d)}
+.steps div::before{content:'';position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.steps .mono{font-size:12.5px;color:var(--on-dark-2)}
+.steps b{display:block;font:600 22px 'Urbanist';color:#fff;margin:6px 0 4px}
+.steps span{color:var(--on-dark-2);font-size:14.5px}
+
+/* cart drawer */
+.back{position:fixed;inset:0;background:rgba(10,11,13,.5);opacity:0;visibility:hidden;transition:opacity .2s var(--ease),visibility .2s;z-index:95}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:96;transform:translateX(100%);visibility:hidden;transition:transform .28s var(--ease),visibility .28s;display:flex;flex-direction:column;box-shadow:-16px 0 48px rgba(0,0,0,.18)}
+body.cart .back{opacity:1;visibility:visible}
+body.cart .drawer{transform:none;visibility:visible}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{font-size:20px}
+.drawer .x{width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer;border-radius:8px}
+.drawer .x:hover{background:var(--s1)}
+.ship{padding:16px 24px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:500}
+.ship .bar2{height:6px;border-radius:3px;background:var(--s2);margin-top:10px;overflow:hidden}
+.ship .bar2 i{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .4s var(--ease)}
+.ship .bar2.ok i{background:var(--ok)}
+.dlist{flex:1;overflow:auto;padding:8px 24px}
+.drow{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.drow .im{width:56px;height:56px;background:var(--s1);border-radius:8px;display:grid;place-items:center}
+.drow .im img{max-width:44px;max-height:46px;mix-blend-mode:multiply}
+.drow b{font-weight:500;font-size:14.5px;line-height:1.3;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border:0;background:none;cursor:pointer;font-size:16px}
+.qty span{min-width:24px;text-align:center;font-size:14px}
+.drow .pr{font-weight:500;font-size:15px}
+.empty{color:var(--muted);padding:32px 0;text-align:center}
+.dfoot{padding:20px 24px;border-top:1px solid var(--line)}
+.dfoot .t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.dfoot .t b{font:600 24px 'Urbanist'}
+.dfoot .btn{width:100%}
+#cc.bump{animation:bump .35s var(--ease)}
+@keyframes bump{40%{transform:scale(1.5)}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.vis{opacity:1;transform:none}
+
+@media(max-width:1180px){.hero3 .hw{grid-template-columns:minmax(0,1fr) 340px;gap:32px}.rail{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:900px){
+  .hero3 .hw{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom:104px;min-height:0;gap:32px}
+  .hero3 h1{font-size:40px}
+  .hero3 .lead{font-size:16.5px}
+  .hero3 .bg::after{background:rgba(17,19,23,.72)}
+  .hero3 .cta .btn{flex:1}
+  .checks{margin-top:24px}
+  .dock .in{grid-template-columns:1fr 1fr}
+  .dock .in div{padding:18px 16px}
+  .dock .in div+div{border-left:0}
+  .dock .in div:nth-child(even){border-left:1px solid var(--line)}
+  .dock .in div:nth-child(n+3){border-top:1px solid var(--line)}
+  .dock b{font-size:26px}
+  .deal{grid-template-columns:minmax(0,1fr)}
+  .dpanel{padding:24px}
+  .rail{grid-auto-columns:72%;gap:8px;margin-inline:-16px;padding-inline:16px}
+  .arrs{display:none}
+  .steps{grid-template-columns:1fr;margin-top:32px}
+  .steps div{padding:20px 0}
+  header.site.down .navrow{display:none}
+  .scap{display:none}
+}
+
+/* ===== v4 ===== */
+.util{white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(3,max-content);gap:10px 24px}
+.checks span{white-space:nowrap}
+/* news */
+.ngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ncard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:#fff;transition:border-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.ncard:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--line-2)}
+.ncard .im{aspect-ratio:16/10;background:var(--s2);overflow:hidden}
+.ncard .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.ncard:hover .im img{transform:scale(1.04)}
+.ncard .bd{padding:16px 16px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ncard h3{font:600 19px/1.25 'Urbanist'}
+.ncard p{font-size:14px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .more{margin-top:auto;padding-top:8px;display:flex;justify-content:flex-start;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.ncard .more svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.ncard:hover .more{color:var(--red)}
+.ncard:hover .more svg{transform:translateX(3px)}
+/* guided inquiry */
+.cgrid>div>p{color:var(--ink-2);margin-top:12px;max-width:44ch}
+.flow{background:#fff;border:1px solid var(--line);border-radius:var(--r-p);padding:28px;box-shadow:var(--sh);min-height:480px;display:flex;flex-direction:column}
+.fprog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.fprog div{font-size:13px;color:var(--muted);padding-top:10px;border-top:3px solid var(--s2);transition:border-color .3s var(--ease),color .3s var(--ease)}
+.fprog div.on{border-color:var(--red);color:var(--ink);font-weight:500}
+.fprog div.ok{border-color:var(--dark);color:var(--ink-2)}
+.fprog .mono{margin-right:6px}
+.fstep{display:flex;flex-direction:column;flex:1;animation:up .35s var(--ease) both}
+.fstep h3{font-size:26px;margin-bottom:6px}
+.fstep>p{color:var(--ink-2);font-size:15px;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:16px;border:1px solid var(--line-2);border-radius:var(--r-card);background:#fff;cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--red);background:var(--red-l)}
+.opt b{font-weight:500;font-size:15.5px}
+.opt span{font-size:13.5px;color:var(--ink-2)}
+.opt:last-child{grid-column:1/-1}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fchips .chip{height:40px;padding:0 16px;font-size:15px}
+.flab{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.flow textarea,.flow input{border-radius:var(--r-c);border:1px solid var(--line-2);padding:0 12px;background:#fff;width:100%;height:44px}
+.flow textarea{height:96px;padding:10px 12px;resize:vertical}
+.flow textarea:focus,.flow input:focus{outline:none;border-color:var(--ink)}
+.ffields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ffields label{display:grid;gap:6px;font-size:14px;font-weight:500;align-content:start}
+.ffields label i{font-style:normal;color:var(--red)}
+.ffields .full{grid-column:1/-1}
+.ffields .err{border-color:var(--red)}
+.ffields small{color:var(--red);font-weight:400}
+.fnav{display:flex;gap:8px;margin-top:auto;padding-top:24px}
+.fnav .btn-red{flex:1}
+.fdone .okic{width:48px;height:48px;border-radius:50%;background:#e8f5ee;color:var(--ok);display:grid;place-items:center;margin-bottom:16px}
+.fdone .okic svg{width:24px;height:24px;stroke-width:2}
+.fsum{border-top:1px solid var(--line);margin:8px 0 0}
+.fsum div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fsum dt{color:var(--muted)}
+@media(max-width:1180px){
+  .util .perks span:nth-child(3),.util nav a:nth-child(1),.util nav a:nth-child(3){display:none}
+  .checks{grid-template-columns:max-content}
+  .ngrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .ngrid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .ncard{scroll-snap-align:start}
+  .flow{padding:20px;min-height:0}
+  .opts,.ffields{grid-template-columns:1fr}
+  .fstep h3{font-size:22px}
+  .fprog div{font-size:12px}
+}
+
+/* v4.1 categories */
+.ctile{padding:20px;position:relative;overflow:hidden;border-radius:var(--r-p);transition:border-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.ctile i{font-style:normal}
+.ctile::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.ctile:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--ink)}
+.ctile:hover::after{transform:scaleX(1)}
+.ctile .no{position:absolute;top:20px;right:20px;font-size:12.5px;color:var(--muted)}
+.ctile .ic{width:64px;height:64px;border-radius:var(--r-card);background:var(--s1);display:grid;place-items:center;transition:background-color .2s var(--ease)}
+.ctile .ic img{width:40px;height:40px;transition:transform .3s var(--ease)}
+.ctile:hover .ic{background:var(--red-l)}
+.ctile:hover .ic img{transform:scale(1.1)}
+.ctile b{font-size:19px;margin-top:8px}
+.ctile em{justify-content:space-between;margin-top:8px}
+.ctile .ar{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.ctile:hover .ar{background:var(--red);border-color:var(--red);color:#fff}
+.perkrow{margin:32px 0 0}
+@media(max-width:900px){.ctile{padding:14px}.ctile .no{top:14px;right:14px}.ctile .ic{width:48px;height:48px}.ctile .ic img{width:32px;height:32px}.ctile b{font-size:17px}}
+
+/* v4.2 */
+.hero3{background:#2a2d33}
+.hero3 .lead,.hero3 .tagline{color:#e6e9ee}
+.hero3 h1{text-shadow:0 1px 24px rgba(0,0,0,.25)}
+.ctiles{grid-template-columns:repeat(3,1fr);gap:16px}
+.ctile{flex-direction:row;align-items:stretch;gap:20px;padding:16px}
+.ctile .ic{width:136px;height:auto;min-height:136px;flex:none}
+.ctile .ic img,.ctile .ic svg{width:88px;height:88px}
+.ctile .ic svg{stroke:var(--ink);fill:none;stroke-width:.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.ctile:hover .ic svg{transform:scale(1.1)}
+.ctile .tx{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;padding:4px 0}
+.ctile b{font-size:21px;margin-top:0;padding-right:28px}
+.ctile em{margin-top:auto;padding-top:8px}
+.ctile .ar{background:var(--ink);border-color:var(--ink);color:#fff}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;position:relative}
+.proc::before,.proc::after{content:'';position:absolute;top:31px;left:32px;right:calc(25% - 32px);height:2px;background:var(--line-d)}
+.proc::after{background:var(--red);transform-origin:left;transition:transform 1.8s var(--ease) .2s}
+.js .proc::after{transform:scaleX(0)}
+.js .proc.seen::after{transform:scaleX(1)}
+.pstep{padding-right:24px}
+.pstep .nd{width:64px;height:64px;border-radius:50%;background:var(--dark-2);border:2px solid #3a3e46;display:grid;place-items:center;position:relative;z-index:1;color:#fff;transition:border-color .4s var(--ease),background-color .4s var(--ease)}
+.pstep .nd svg{width:28px;height:28px}
+.proc.seen .pstep .nd,html:not(.js) .pstep .nd{border-color:var(--red)}
+.proc.seen .pstep:nth-child(2) .nd{transition-delay:.6s}
+.proc.seen .pstep:nth-child(3) .nd{transition-delay:1.2s}
+.proc.seen .pstep:nth-child(4) .nd{transition-delay:1.8s;background:var(--red)}
+.pstep .mono{display:block;font-size:12.5px;color:var(--on-dark-2);margin-top:20px}
+.pstep b{display:block;font:600 21px 'Urbanist';color:#fff;margin:4px 0}
+.pstep span.d{color:var(--on-dark-2);font-size:14.5px}
+.opt{flex-direction:row;align-items:center;gap:14px;padding:14px;transition:border-color .15s var(--ease),background-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);animation:up .4s var(--ease) both}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}.opt:nth-child(5){animation-delay:.2s}
+.opt i{font-style:normal}
+.oi{width:48px;height:48px;border-radius:var(--r-card);background:var(--s1);display:grid;place-items:center;flex:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.oi svg{width:24px;height:24px}
+.ot{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.oa{color:var(--muted);transition:transform .2s var(--ease),color .2s var(--ease)}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.opt:hover .oi,.opt[aria-pressed="true"] .oi{background:var(--red);color:#fff}
+.opt:hover .oa{transform:translateX(3px);color:var(--red)}
+.fcall{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:24px;font-size:14.5px;color:var(--ink-2)}
+.fcall svg{width:18px;height:18px}
+.fcall a{color:var(--ink);font-weight:500;border-bottom:1px solid var(--line-2)}
+@media(max-width:1180px){.ctiles{grid-template-columns:1fr 1fr}.ctile .ic{width:104px;min-height:104px}.ctile .ic img,.ctile .ic svg{width:68px;height:68px}}
+@media(max-width:900px){
+  .ctiles{grid-template-columns:1fr;gap:8px}
+  .ctile{padding:12px;gap:14px}
+  .ctile .ic{width:76px;min-height:76px;height:auto}
+  .ctile .ic img,.ctile .ic svg{width:52px;height:52px}
+  .ctile b{font-size:18px}
+  .ctile .no{display:none}
+  .proc{grid-template-columns:1fr;gap:20px;margin-top:40px}
+  .proc::before,.proc::after{top:32px;bottom:32px;left:31px;right:auto;width:2px;height:auto}
+  .proc::after{transform-origin:top}
+  .js .proc::after{transform:scaleY(0)}
+  .js .proc.seen::after{transform:scaleY(1)}
+  .pstep{display:grid;grid-template-columns:64px 1fr;column-gap:16px;padding:0;align-items:center}
+  .pstep .nd{grid-row:1/4}
+  .pstep .mono{margin-top:0}
+}
+
+/* ===== meni v3 ===== */
+.mega{border-top:1px solid var(--line);box-shadow:0 24px 48px rgba(17,19,23,.14)}
+.mega::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(17,19,23,.42);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.mega.on::after{opacity:1;pointer-events:auto}
+.mega .wrap{display:block;padding-top:0;padding-bottom:0;max-height:none;overflow:visible}
+.mgrid{display:grid;grid-template-columns:304px minmax(0,1fr) 264px;min-height:392px}
+.mrail{padding:20px 16px 20px 0;border-right:1px solid var(--line);display:grid;gap:2px;align-content:start}
+.mcat{display:grid;grid-template-columns:44px 1fr 16px;gap:12px;align-items:center;text-align:left;padding:8px 12px 8px 8px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink);transition:background-color .15s var(--ease)}
+.mcat .mi{width:44px;height:44px;border-radius:8px;background:var(--s1);display:grid;place-items:center;transition:background-color .15s var(--ease)}
+.mcat .mi img{width:30px;height:30px;object-fit:contain}
+.mcat .mi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mcat b{display:block;font:500 15px/1.25 'DM Sans',sans-serif}
+.mcat small{font-size:12.5px;color:var(--muted)}
+.mcat>svg{width:16px;height:16px;color:var(--muted);opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.mcat.on{background:var(--s1)}
+.mcat.on .mi{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.mcat.on>svg{opacity:1;transform:none;color:var(--red)}
+.mcat:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.mpane{padding:28px 32px 28px 40px;min-width:0}
+.mhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.mhd h3{font-size:24px}
+.mhd .mds{font-size:14.5px;color:var(--ink-2);margin-top:6px;max-width:60ch;line-height:1.5}
+.wiz .pick{margin-bottom:20px}
+.wiz .pick .ph{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.wiz .pick .ph p{font-size:14.5px;color:var(--ink-2);margin:0}
+.wiz .pick .ph p i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font:500 10.5px 'DM Mono',monospace;font-style:normal;vertical-align:1px;margin:0 2px}
+.wiz .ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wiz .wgrid{align-items:start}
+.wiz .sol{position:sticky;top:150px;scroll-margin-top:150px}
+@media(max-width:1100px){.wiz .ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.wiz .wgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.wiz .ptiles{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity}.wiz .ptiles::-webkit-scrollbar{display:none}.wiz .ptile{flex:0 0 196px;scroll-snap-align:start}.wiz .sol{position:static;scroll-margin-top:130px}.mhd .mds{display:none}}
+.mhd small{display:block;font:400 12px 'DM Mono',monospace;color:var(--muted);margin-bottom:6px}
+.mall{font-weight:500;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--red)}
+.mall svg{width:16px;height:16px;transition:transform .15s var(--ease)}
+.mall:hover svg{transform:translateX(3px)}
+.msub{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.msub a{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);transition:color .15s var(--ease),padding .15s var(--ease)}
+.msub a svg{width:16px;height:16px;color:var(--muted);opacity:0;transition:opacity .15s var(--ease)}
+.msub a:hover{color:var(--red);padding-left:6px}
+.msub a:hover svg{opacity:1;color:var(--red)}
+.mpane.sw .mhd,.mpane.sw .msub{animation:msw .22s var(--ease)}
+@keyframes msw{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.mfeat{background:var(--s1);border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.mfeat .lbl{font:400 12px 'DM Mono',monospace;color:var(--muted)}
+.mfeat .im{height:148px;margin:12px 0;background:#fff;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line)}
+.mfeat .im img{max-height:120px;max-width:70%;object-fit:contain;mix-blend-mode:multiply}
+.mfeat b{font:500 14.5px/1.3 'DM Sans',sans-serif;display:block}
+.mfeat .pr{font:500 17px 'Urbanist',sans-serif;margin:6px 0 14px}
+.mfeat .pr s{font:400 13px 'DM Sans';color:var(--muted);margin-left:6px}
+.mfeat .btn{margin-top:auto;width:100%}
+.mfoot{border-top:1px solid var(--line);display:flex;align-items:center;gap:4px;height:56px}
+.mfoot a{height:36px;padding:0 12px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;white-space:nowrap}
+.mfoot a:hover{background:var(--s1)}
+.mfoot a.s{color:var(--red)}
+.mfoot .help{margin-left:auto;color:var(--ink-2);font-weight:400}
+.mfoot .help b{font-weight:500;color:var(--ink)}
+.mfoot .help svg{width:16px;height:16px}
+.shopbtn[aria-expanded="true"]{background:var(--ink)}
+.shopbtn>svg:last-child{transition:transform .2s var(--ease)}
+.shopbtn[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
+@media(max-width:1180px){.mgrid{grid-template-columns:280px minmax(0,1fr)}.mfeat{display:none}.mpane{padding-right:0}}
+@media(max-width:900px){
+  .mega{max-height:calc(100vh - 120px);overflow:auto}
+  .mega::after{display:none}
+  .mgrid{grid-template-columns:minmax(0,1fr);min-height:0}
+  .mrail{display:flex;overflow-x:auto;gap:8px;padding:12px 0;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .mcat{grid-template-columns:28px auto;flex:none;padding:6px 12px 6px 6px;border:1px solid var(--line-2);gap:8px}
+  .mcat .mi{width:28px;height:28px;background:none}.mcat .mi img{width:22px;height:22px}.mcat .mi svg{width:20px;height:20px}
+  .mcat small,.mcat>svg{display:none}
+  .mcat b{white-space:nowrap;font-size:14px}
+  .mcat.on{background:var(--ink);color:#fff}
+  .mcat.on .mi{background:#fff;border-radius:6px;color:var(--ink)}
+  .mpane{padding:16px 0 8px}
+  .mhd h3{font-size:20px}.mhd small{display:none}
+  .msub{grid-template-columns:1fr}
+  .mfoot{height:auto;flex-wrap:wrap;padding:8px 0}
+  .mfoot .help{margin-left:0;width:100%;white-space:normal;height:auto;padding:8px 12px}
+}
+
+/* ===== čarovnik v3 ===== */
+.wgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.orline{display:flex;align-items:center;gap:16px;margin:24px 0 16px;font:400 12px 'DM Mono',monospace;color:var(--muted)}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.pick h3{font-size:20px}
+.pick>p{font-size:14.5px;color:var(--ink-2);margin:4px 0 16px}
+.pick>p i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font:500 10.5px 'DM Mono',monospace;font-style:normal;vertical-align:1px;margin:0 2px}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.ptile{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;text-align:left;min-height:60px;padding:10px 12px;background:#fff;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;color:var(--ink);transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease),box-shadow .15s var(--ease)}
+.ptile .pn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:500 12px 'DM Mono',monospace;font-style:normal;background:var(--red);color:#fff}
+.ptile .pn.o{background:var(--s1);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ptile .pn svg{width:14px;height:14px}
+.ptile b{display:block;font:500 14.5px/1.25 'DM Sans',sans-serif}
+.ptile small{font-size:12.5px;color:var(--muted)}
+.ptile:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 4px 12px rgba(17,19,23,.08)}
+.ptile.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ptile.on small{color:#b9bdc5}
+.ptile.on .pn{background:#fff;color:var(--ink);box-shadow:none}
+.ptile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sol{padding:28px}
+.sol h4{margin:24px 0 12px}
+.prow{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;align-items:stretch;transition:border-color .15s var(--ease)}
+.prow+.prow{margin-top:12px}
+.prow:hover{border-color:var(--line-2)}
+.prow .im{width:104px;height:auto;min-height:116px;border-radius:0;background:var(--s1)}
+.prow .im img{max-width:84px;max-height:96px;object-fit:contain}
+.prow .tx{padding:14px 14px 14px 0;display:flex;flex-direction:column;min-width:0}
+.prow b{font-size:15.5px}
+.prow .code{display:inline-block;margin:0 0 6px}
+.prow .nm{display:block}
+.prow .pb{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prow .pb .pr{font:500 17px 'Urbanist',sans-serif;color:var(--ink)}
+.prow .pb .pr small{font:400 12.5px 'DM Sans';color:var(--muted);margin-left:4px}
+.sol .foot{border-top:0;padding-top:16px}
+.sol .foot .btn{height:48px}
+@media(max-width:900px){.ptiles{grid-template-columns:1fr 1fr}.sol{padding:20px}.prow{grid-template-columns:88px minmax(0,1fr);gap:12px}.prow .im{width:88px}.prow .im img{max-width:68px}}
+
+/* ===== B2B v3 ===== */
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.bgrid>div>p{color:var(--ink-2);margin-top:16px;max-width:54ch;font-size:17px}
+.blab{font:400 12px 'DM Mono',monospace;color:var(--muted);margin:28px 0 10px}
+.bgrid .inds{margin:0}
+.bgrid .inds span{background:#fff}
+.bens{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.bens>div{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.bens>div:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.bens i{width:40px;height:40px;border-radius:8px;background:var(--red-l);color:var(--red);display:grid;place-items:center}
+.bens i svg{width:20px;height:20px}
+.bens b{display:block;font-weight:500;font-size:15.5px;line-height:1.3}
+.bens span span{font-size:14px;color:var(--ink-2);line-height:1.4;display:block;margin-top:2px}
+.bvis{position:relative}
+.bvis figure{margin:0;border-radius:var(--r-p);overflow:hidden;aspect-ratio:16/10;background:var(--s2)}
+.bvis figure img{width:100%;height:100%;object-fit:cover}
+.portal{position:relative;margin:-120px 28px 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-p);box-shadow:0 2px 4px rgba(17,19,23,.06),0 24px 48px rgba(17,19,23,.16);overflow:hidden}
+.portal .phd{display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;background:var(--dark);color:#fff}
+.portal .phd svg{width:18px;height:18px}
+.portal .phd b{font:500 16px 'Urbanist',sans-serif}
+.portal .phd span{margin-left:auto;font:400 11.5px 'DM Mono',monospace;border:1px solid var(--line-d);border-radius:4px;padding:2px 6px;color:var(--on-dark-2)}
+.portal .pin2{padding:4px 20px 8px}
+.portal .row{display:flex;align-items:center;gap:12px;padding:16px 0}
+.portal .row>div{flex:1;min-width:0}
+.portal .row b,.portal .qo label{display:block;font-weight:500;font-size:15px}
+.portal .row small{color:var(--muted);font-size:13px}
+.portal .qo{padding:16px 0;border-block:1px solid var(--line)}
+.thumbs{display:flex;margin-top:10px}
+.thumbs i{width:44px;height:44px;border-radius:8px;background:var(--s1);border:2px solid #fff;display:grid;place-items:center;margin-right:-6px}
+.thumbs img{max-width:30px;max-height:34px;object-fit:contain;mix-blend-mode:multiply}
+.portal .row .ti{width:36px;height:36px;flex:none;border-radius:8px;background:var(--s1);display:grid;place-items:center}
+.portal .row .ti svg{width:18px;height:18px}
+@media(max-width:1180px){.bgrid{gap:40px}.bens{grid-template-columns:1fr}}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr);gap:32px}.portal{margin:-56px 12px 0}}
+
+.fcall{flex-wrap:wrap;row-gap:4px}
+.fcall .sep{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
+/* ===== podstrani ===== */
+.navrow a.cur{color:var(--red);box-shadow:inset 0 -2px 0 var(--red);border-radius:0}
+.crumbs{font:400 12.5px 'DM Mono',monospace;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--ink)}
+.crumbs i{font-style:normal;opacity:.6}
+.hero3.hp .bg::after{background:linear-gradient(90deg,rgba(17,19,23,.92) 0%,rgba(17,19,23,.8) 42%,rgba(17,19,23,.38) 75%,rgba(17,19,23,.3) 100%)}
+.hero3.hp .bg img{object-position:right center}
+.hero3 .crumbs{color:#c9ced6}.hero3 .crumbs a:hover{color:#fff}
+.phero{background:var(--s1);border-bottom:1px solid var(--line);padding:40px 0 72px}
+.phero .hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
+.phero h1{font-size:clamp(36px,4.3vw,60px);margin:14px 0 20px}
+.phero .ey,.sec-ey{font:400 13px 'DM Mono',monospace;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.phero .ey i,.sec-ey i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.phero .lead{font-size:18px;color:var(--ink-2);max-width:54ch}
+.phero .lead b{color:var(--ink);font-weight:500}
+.phero .cta{margin-top:32px}
+.phero.one{padding-bottom:56px}
+.phero.one .hg{grid-template-columns:minmax(0,1fr)}
+.phero.one h1{max-width:18ch}
+.pf{margin:0;border-radius:var(--r-p);overflow:hidden;aspect-ratio:3/2;background:var(--s2);box-shadow:var(--sh)}
+.pf img{width:100%;height:100%;object-fit:cover}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;border-top:1px solid var(--line-2);padding-top:28px}
+.pills .mono{font-size:12.5px;color:var(--red)}
+.pills b{display:block;font:600 21px 'Urbanist',sans-serif;margin:6px 0}
+.pills span.d{color:var(--ink-2);font-size:15px;display:block;max-width:40ch}
+.hstrip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--line-2)}
+.hstrip em{font:400 12px 'DM Mono',monospace;color:var(--muted);font-style:normal;margin-right:8px}
+.hstrip span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line-2);border-radius:var(--r-c);font-size:14px;background:#fff}
+.intro{max-width:66ch}
+.intro p{color:var(--ink-2);font-size:17px;margin-top:16px}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cards4.c3{grid-template-columns:repeat(3,1fr)}
+.fc{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;transition:border-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.fc:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--line-2)}
+.fc .ic{width:44px;height:44px;border-radius:10px;background:var(--red-l);color:var(--red);display:grid;place-items:center;margin-bottom:20px}
+.fc .ic svg{width:22px;height:22px}
+.fc .no{position:absolute;top:24px;right:24px;font:400 12.5px 'DM Mono',monospace;color:var(--muted)}
+.fc h3{font-size:19px;line-height:1.2}
+.fc p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.prod .fc{background:var(--dark-2);border-color:var(--line-d)}
+.prod .fc:hover{border-color:#4a4f58;box-shadow:none}
+.prod .fc h3{color:#fff}.prod .fc p{color:var(--on-dark-2)}
+.prod .fc .ic{background:rgba(216,33,41,.16);color:#ff5a61}
+.prod .fc .no{color:var(--on-dark-2)}
+.prod .sh p{color:var(--on-dark-2)}
+.prod .proc{margin-top:16px}
+.pst{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st}
+.pst>div{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;position:relative}
+.pst .im{aspect-ratio:16/10;background:var(--s2);overflow:hidden}
+.pst .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.pst>div:hover .im img{transform:scale(1.04)}
+.pst .bd{padding:28px 20px 24px;position:relative}
+.pst .bd::before{counter-increment:st;content:"0" counter(st);position:absolute;top:-22px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:500 13px 'DM Mono',monospace;border:3px solid #fff}
+.pst h3{font-size:20px}
+.pst p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.seg div{padding:24px 0;border-top:1px solid var(--line-2)}
+.seg b{display:block;font:600 20px 'Urbanist',sans-serif}
+.seg span{display:block;color:var(--ink-2);font-size:15px;margin-top:6px;max-width:38ch}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.split2 p{color:var(--ink-2);font-size:17px;margin-top:16px;max-width:54ch}
+.split2 .pf{aspect-ratio:16/10}
+.prod .split2 p{color:var(--on-dark-2)}
+.cklist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.cklist li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:15.5px}
+.cklist li svg{width:20px;height:20px;color:var(--red);margin-top:2px}
+.cklist li small{display:block;color:var(--muted);font-size:13px}
+.callout{display:flex;gap:20px;align-items:center;background:var(--dark-2);border:1px solid var(--line-d);border-radius:var(--r-card);padding:24px;margin-top:56px;flex-wrap:wrap}
+.callout .ic{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.callout .ic svg{width:22px;height:22px}
+.callout div{flex:1;min-width:240px}
+.callout b{display:block;font:600 20px 'Urbanist',sans-serif;color:#fff}
+.callout span{color:var(--on-dark-2);font-size:15px}
+.ipanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;background:#fff;border:1px solid var(--line);border-radius:var(--r-p);padding:32px;margin-top:8px}
+.ipanel h3{font-size:28px}
+.ipanel>div>p{color:var(--ink-2);font-size:16.5px;margin-top:10px;max-width:46ch}
+.ipanel h4{font:500 13.5px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:0;margin-bottom:12px}
+.ipanel .btn{margin-top:28px}
+.ipanel.sw>*{animation:msw .25s var(--ease)}
+.kits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kit{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;transition:border-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.kit:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--line-2)}
+.kit .mono{font-size:12px;color:var(--muted)}
+.kit h3{font-size:22px;margin:4px 0 16px}
+.kit .th{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.kit .th i{aspect-ratio:1;min-width:0;overflow:hidden;background:var(--s1);border-radius:8px;display:grid;place-items:center}
+.kit .th img{width:70%;height:70%;object-fit:contain;mix-blend-mode:multiply}
+.kit ul{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13.5px;color:var(--ink-2)}
+.kit li{display:flex;justify-content:space-between;gap:12px}
+.kit li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.kit li .num{white-space:nowrap;flex:none}
+.kit .tot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:14px 0}
+.kit .tot b{font:600 24px 'Urbanist',sans-serif}
+.kit .tot span{font-size:13px;color:var(--muted)}
+.kit .btn{width:100%}
+.dlinks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.dlinks a{display:flex;justify-content:space-between;align-items:center;gap:8px;height:64px;padding:0 20px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-card);font-weight:500;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.dlinks a svg{width:18px;height:18px;transition:transform .2s var(--ease)}
+.dlinks a:hover{border-color:var(--ink);color:var(--red)}
+.dlinks a:hover svg{transform:translateX(3px)}
+.bgs{background:var(--s1);border-block:1px solid var(--line)}
+@media(max-width:1180px){.cards4,.pst{grid-template-columns:1fr 1fr}.kits{grid-template-columns:repeat(2,minmax(0,1fr))}.cards4.c3{grid-template-columns:1fr 1fr}.dlinks{grid-template-columns:repeat(3,1fr)}.split2{gap:40px}}
+@media(max-width:900px){
+  .phero{padding:28px 0 48px}
+  .phero .hg,.split2,.ipanel{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pills,.seg{grid-template-columns:1fr;gap:0}
+  .pills>div{padding:16px 0;border-top:1px solid var(--line)}.pills{padding-top:0;border-top:0}
+  .cards4,.cards4.c3,.pst{grid-template-columns:1fr}.kits{grid-template-columns:minmax(0,1fr)}
+  .dlinks{grid-template-columns:1fr 1fr}
+  .ipanel{padding:20px}
+  .split2 .pf{order:-1}
+}
+</style>
+<style>
+.ophero .bg img{object-position:center 40%}
+.ophero .play{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 22px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;font:500 16px 'DM Sans',sans-serif;cursor:pointer}
+.ophero .play i{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.ophero .play i svg{width:16px;height:16px;fill:#fff;stroke:none;margin-left:2px}
+.ophero .play:hover{background:rgba(255,255,255,.12)}
+.vmod{position:fixed;inset:0;z-index:200;background:rgba(10,11,13,.86);display:none;place-items:center;padding:24px}
+.vmod.on{display:grid}
+.vmod video{width:min(1100px,100%);max-height:80vh;border-radius:14px;background:#000}
+.vmod button{position:absolute;top:20px;right:24px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.tl::before{content:'';position:absolute;left:0;right:0;top:calc(var(--imh,200px) + 21px);border-top:1px dashed var(--line-2)}
+.tl>div{position:relative}
+.tl .im{aspect-ratio:16/9;border-radius:var(--r-card);overflow:hidden;background:var(--s2)}
+.tl .im img{width:100%;height:100%;object-fit:cover}
+.tl .yr{display:inline-flex;align-items:center;gap:10px;margin:22px 0 10px;font:500 13px 'DM Mono',monospace;color:var(--red);background:var(--bg,#fff);padding-right:12px;position:relative}
+.tl .yr::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-l)}
+.tl h3{font-size:22px}
+.tl p{color:var(--ink-2);font-size:15.5px;margin-top:8px;max-width:42ch}
+.sys3{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.sys3 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line-2)}
+.sys3 li:last-child{border-bottom:1px solid var(--line-2)}
+.sys3 .mono{font-size:13px;color:var(--red);padding-top:3px}
+.sys3 b{display:block;font:600 19px 'Urbanist',sans-serif}
+.sys3 span{display:block;color:var(--ink-2);font-size:15px;margin-top:4px}
+.segl{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.fcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r-p);overflow:hidden;background:#fff}
+.fcard>div{padding:32px}
+.fcard>div+div{border-left:1px solid var(--line);background:var(--s1)}
+.fcard h3{font-size:24px;margin-bottom:16px}
+.fcard dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:15px}
+.fcard dt{color:var(--muted)}
+.fcard dd{font-variant-numeric:tabular-nums}
+.fcard .ct{display:grid;gap:14px;font-size:15.5px}
+.fcard .ct a,.fcard .ct div{display:flex;gap:12px;align-items:flex-start}
+.fcard .ct svg{width:20px;height:20px;color:var(--red);margin-top:2px}
+.fcard .ct small{display:block;color:var(--muted);font-size:13.5px}
+.job{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-card);padding:24px 28px;background:#fff;margin-top:16px}
+.job b{font:600 20px 'Urbanist',sans-serif;display:block}
+.job span{color:var(--ink-2);font-size:15px}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr);gap:32px}.tl::before{display:none}.fcard{grid-template-columns:minmax(0,1fr)}.fcard>div+div{border-left:0;border-top:1px solid var(--line)}.fcard>div{padding:22px}.ophero .play{height:52px}}
+</style>
+<body>
+<a class="skip" href="#vsebina">Preskoči na vsebino</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="igrid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+  <symbol id="isearch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="icart" viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></symbol>
+  <symbol id="tank" viewBox="0 0 24 24"><path d="M4 8h16M5 8v9a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8M12 3v10M9 13h6M8 20v1.5M16 20v1.5"/></symbol>
+  <symbol id="bottle" viewBox="0 0 24 24"><path d="M9 3h5v3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10l3-3zM9 13h6v4H9z"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="vac" viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><circle cx="9" cy="15" r="1.5"/><path d="M14 15h3a2 2 0 0 0 2-2V4h-4"/></symbol>
+  <symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol>
+</svg>
+
+<div class="notice" id="notice"><div class="wrap">
+  <span><b>Novoletni promo paketi</b> · 6 profesionalnih čistil v darilni embalaži, tudi z vašim logotipom. <a href="clanek.html?id=promo-paketi">Več</a></span>
+  <button aria-label="Zapri obvestilo" id="noticex">×</button>
+</div></div>
+
+<div class="util"><div class="wrap">
+  <div class="perks">
+    <span><svg class="i"><use href="#truck"/></svg>Brezplačna dostava nad 80 €</span>
+    <span><svg class="i"><use href="#clock"/></svg>Odprema v 24 urah</span>
+    <span><svg class="i"><use href="#phone"/></svg>Podpora 040 164 760</span>
+  </div>
+  <nav aria-label="Podjetje">
+    <a class="cur" aria-current="page" href="o-podjetju.html">O podjetju</a><a href="aktualno.html">Aktualno</a><a href="katalogi.html">Katalogi</a><a href="#">SL / EN</a>
+    <a class="b2b" href="b2b-portal.html"><svg class="i" style="width:16px;height:16px"><use href="#brief"/></svg>B2B prijava</a>
+  </nav>
+</div></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="Irbis-new.html" aria-label="IRBIS, domov"><img src="https://irbis.si/wp-content/themes/irbis/assets/images/irbis-logo.svg" alt="IRBIS professional hygiene"></a>
+    <form class="search" role="search" id="searchf">
+      <svg class="i"><use href="#isearch"/></svg>
+      <input id="searchi" type="search" placeholder="Iščite po imenu ali šifri izdelka, npr. SH02" aria-label="Iskanje izdelkov">
+      <kbd>/</kbd>
+    </form>
+    <div class="acts">
+      <a class="act" href="#"><svg class="i"><use href="#user"/></svg><span class="l">Prijava</span></a>
+      <button class="act" id="cartbtn" aria-label="Košarica"><svg class="i"><use href="#icart"/></svg><span class="l">Košarica</span><span class="n num" id="cc">0</span></button>
+    </div>
+  </div>
+  <nav class="wrap navrow" aria-label="Glavna navigacija">
+    <button class="shopbtn" id="shopbtn" aria-expanded="false" aria-controls="mega"><svg class="i"><use href="#igrid"/></svg><span>Izdelki</span><svg class="i" style="width:16px;height:16px"><use href="#chev"/></svg></button>
+    <a href="resitve.html">Rešitve</a><a href="za-podjetja.html">Za podjetja</a><a href="proizvodnja.html">Proizvodnja</a><a href="#povprasevanje">Kontakt</a>
+    <a class="sp qs" href="Irbis-new.html#akcije">Akcije <span class="n num">5</span></a><a href="izdelki.html?f=novo">Novo v ponudbi</a><a href="izdelki.html?f=outlet">Outlet</a>
+  </nav>
+  <div class="mega" id="mega"><div class="wrap" id="megain"></div></div>
+</header>
+
+
+<main id="vsebina">
+<svg style="display:none" aria-hidden="true"><symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l7-7"/></symbol><symbol id="pin2" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol></svg>
+<div class="hero3 hp ophero">
+  <div class="bg"><img src="https://irbis.si/wp-content/uploads/2026/07/Korenine-iz-leta-1990.webp" alt="" onerror="this.onerror=null;this.src='https://irbis.si/wp-content/uploads/2026/07/Korenine-iz-leta-1990-768x432.webp'"></div>
+  <div class="wrap hw" style="grid-template-columns:minmax(0,1fr);min-height:600px">
+    <div style="max-width:860px">
+      <div class="crumbs"><a href="Irbis-new.html">Domov</a><i>/</i><span>O podjetju</span></div>
+      <span class="tagline"><i></i>Družinsko podjetje · Ilirska Bistrica · od 1990</span>
+      <h1>Tradicija <em>profesionalne higiene</em></h1>
+      <p class="lead">Že od leta 1990 povezujemo razvoj, proizvodnjo in strokovno znanje v profesionalne higienske rešitve za podjetja, ki cenijo kakovost, zanesljivost in dolgoročno partnerstvo.</p>
+      <div class="cta">
+        <button class="play" type="button" id="vplay"><i><svg class="i" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></i>Predstavitveni video</button>
+        <a class="btn btn-red btn-lg" href="#povprasevanje" data-topic="b2b">Pošljite povpraševanje <svg class="i"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wrap dock"><div class="in">
+  <div><b class="num">Od 1990</b><span>Družinsko podjetje z lastnim razvojem in proizvodnjo</span></div>
+  <div><b class="num" data-n="140000" data-s=" kg">140.000 kg</b><span>Dnevne proizvodne kapacitete</span></div>
+  <div><b class="num" data-n="10" data-s="+">10+</b><span>Držav, v katerih uporabljajo naše rešitve</span></div>
+  <div><b class="num" data-n="700" data-s="+">700+</b><span>Lastnih profesionalnih izdelkov</span></div>
+</div></div>
+
+<section id="sistem">
+  <div class="wrap">
+    <div class="uxn"><b>01</b><span>Vsebina je s sedanje strani O podjetju, le preurejena: številke so takoj pod naslovom, video se odpre v oknu, zgodba je časovnica. Dodani so uradni podatki podjetja s strani Kontakt (matična in davčna številka, vpis v register), ker jih B2B kupci in distributerji preverjajo pred prvim naročilom.</span></div>
+    <div class="split2">
+      <div class="rvx">
+        <div class="sh" style="margin-bottom:0"><div><div class="ey"><i></i>Kako delamo</div><h2>Več kot izdelek. <em>Sistem, ki deluje.</em></h2></div></div>
+        <p>Ne ponujamo le profesionalnih čistil, temveč celovite rešitve, prilagojene dejanskim potrebam vašega podjetja.</p>
+        <ul class="sys3">
+          <li><span class="mono">01</span><div><b>Celostni pristop</b><span>Izdelki, strokovna podpora in učinkovit sistem higiene, ki dolgoročno optimizira procese, stroške in kakovost dela.</span></div></li>
+          <li><span class="mono">02</span><div><b>Prilagojeni sistemi</b><span>Z dolgoletnimi izkušnjami razvijamo sisteme higiene za različne dejavnosti in delovna okolja.</span></div></li>
+          <li><span class="mono">03</span><div><b>Merljivi rezultati</b><span>Rešitve, ki poenostavijo vzdrževanje čistoče, izboljšajo higienske standarde in prinašajo merljive rezultate.</span></div></li>
+        </ul>
+      </div>
+      <figure class="pf rvx"><img loading="lazy" src="https://irbis.si/wp-content/uploads/2026/08/Vec-kot-izdelek.-Sistem-ki-deluje-17.07.26-1-1024x683.png" alt="Svetovalec IRBIS pri uporabniku"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bgs" id="zgodba">
+  <div class="wrap">
+    <div class="sh rvx"><div><div class="ey"><i></i>Naša zgodba</div><h2>Od domače garaže <em>do sodobnega podjetja</em></h2><p>Zgodba o nenehni rasti, razvoju in zaupanju partnerjev.</p></div></div>
+    <div class="tl" id="tl">
+      <div class="rvx"><div class="im"><img loading="lazy" src="https://irbis.si/wp-content/uploads/2026/07/Korenine-iz-leta-1990-768x432.webp" alt=""></div><span class="yr" style="--bg:var(--s1)">1990</span><h3>Korenine</h3><p>Družinsko podjetje IRBIS d.o.o. je začelo z dvema izdelkoma in ročno proizvodnjo v domači garaži.</p></div>
+      <div class="rvx"><div class="im"><img loading="lazy" src="https://irbis.si/wp-content/uploads/2026/07/Skupna-rast-768x434.webp" alt=""></div><span class="yr" style="--bg:var(--s1)">Rast</span><h3>Skupaj s partnerji</h3><p>Ponudbo smo širili skupaj s partnerji in razvili celovite sisteme za gostinstvo, hotelirstvo, industrijo in zdravstvo.</p></div>
+      <div class="rvx"><div class="im"><img loading="lazy" src="https://irbis.si/wp-content/uploads/2026/07/Mednarodna-prisotnost-768x432.webp" alt=""></div><span class="yr" style="--bg:var(--s1)">Danes</span><h3>Mednarodna prisotnost</h3><p>Sodobna proizvodnja, strokovna podpora in rešitve, ki jih uporabljajo podjetja v več kot 10 državah.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vrednote">
+  <div class="wrap">
+    <div class="sh rvx"><div><div class="ey"><i></i>Strokovnost. Zanesljivost. Odgovornost.</div><h2>Vrednote, ki usmerjajo <em>vsak naš projekt</em></h2></div></div>
+    <div class="cards4 c3">
+      <div class="fc rvx"><i class="ic"><svg class="i"><use href="#check"/></svg></i><span class="no">01</span><h3>Kakovost brez kompromisov</h3><p>Vsak izdelek gre skozi stroge interne postopke kontrole kakovosti. Zanesljivost in visoki standardi so del vsake faze dela.</p></div>
+      <div class="fc rvx"><i class="ic"><svg class="i"><use href="#leaf"/></svg></i><span class="no">02</span><h3>Trajnost in odgovornost</h3><p>Z razvojem učinkovitih rešitev zmanjšujemo vpliv na okolje. Skrb za okolje je pomemben del našega delovanja.</p></div>
+      <div class="fc rvx"><i class="ic"><svg class="i"><use href="#chat"/></svg></i><span class="no">03</span><h3>Znanje, ki ustvarja razliko</h3><p>Dobra higiena ni odvisna le od izdelkov, temveč tudi od pravilnega sistema. Uporabnikom pomagamo izbrati prave rešitve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bgs" id="zakoga">
+  <div class="wrap">
+    <div class="sh rvx"><div><div class="ey"><i></i>Za podjetja, ki vedo, kaj želijo</div><h2>Zanesljiv evropski proizvajalec <em>za ključne panoge</em></h2></div></div>
+    <div class="seg">
+      <div class="rvx"><b>Veleprodajni distributerji</b><span>Ki iščejo evropskega proizvajalca z urejeno dokumentacijo in stabilno proizvodnjo.</span></div>
+      <div class="rvx"><b>Čistilni servisi</b><span>In facility management podjetja, ki potrebujejo zanesljive profesionalne rešitve.</span></div>
+      <div class="rvx"><b>Mednarodna distribucija</b><span>Partnerji, ki želijo z evropskim proizvajalcem razvijati prodajo na svojem trgu.</span></div>
+      <div class="rvx"><b>Hoteli in verige</b><span>Z lastno linijo higienskih preparatov ali prepoznavne hotelske kozmetike.</span></div>
+      <div class="rvx"><b>Gostinska podjetja</b><span>S HACCP zahtevami in specifičnimi higienskimi standardi.</span></div>
+      <div class="rvx"><b>Farmacija in medicina</b><span>Ki potrebujejo prilagojene higienske izdelke in profesionalno podporo.</span></div>
+    </div>
+    <div class="segl"><a class="btn btn-ink" href="za-podjetja.html">Sodelovanje za podjetja <svg class="i"><use href="#arrow"/></svg></a><a class="btn btn-line" href="proizvodnja.html">Proizvodnja in lastna blagovna znamka</a><a class="btn btn-line" href="katalogi.html">Katalogi</a></div>
+  </div>
+</section>
+
+<section id="podatki">
+  <div class="wrap">
+    <div class="uxn"><b>02</b><span>Manjka še: certifikati (ISO, ekološki znaki), logotipi referenc in fotografija ekipe. To so najmočnejši dokazi zaupanja za B2B kupca, dostaviti jih mora IRBIS.</span></div>
+    <div class="sh rvx"><div><div class="ey"><i></i>Podatki o podjetju</div><h2>Kje smo in <em>kako nas dosežete</em></h2></div></div>
+    <div class="fcard rvx">
+      <div><h3>IRBIS, d.o.o., Ilirska Bistrica</h3>
+        <dl><dt>Sedež</dt><dd>Koseze 32c, 6250 Ilirska Bistrica</dd><dt>Poslovna enota</dt><dd>PE Trnovo, Vilharjeva cesta 40, 6250 Ilirska Bistrica</dd><dt>Matična številka</dt><dd>5411637</dd><dt>ID za DDV</dt><dd>SI17641217, zavezanec za DDV</dd><dt>Register</dt><dd>Okrožno sodišče v Kopru, št. vložka 1/01475/00</dd></dl></div>
+      <div class="ct">
+        <a href="tel:+38657100280"><svg class="i"><use href="#phone"/></svg><span>05 710 02 80<small>Pisarna</small></span></a>
+        <a href="tel:+386040164760"><svg class="i"><use href="#phone"/></svg><span>040 164 760<small>Prodaja in podpora</small></span></a>
+        <a href="mailto:prodaja@irbis.si"><svg class="i"><use href="#mail"/></svg><span>prodaja@irbis.si<small>Odgovorimo v enem delovnem dnevu</small></span></a>
+        <div><svg class="i"><use href="#clock"/></svg><span>Trgovina pon–pet 8–14h<small>Pisarna pon–pet 8–16h</small></span></div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Vilharjeva+cesta+40+Ilirska+Bistrica" target="_blank" rel="noopener"><svg class="i"><use href="#pin2"/></svg><span>Vilharjeva cesta 40, Ilirska Bistrica<small>Odpri v Google Zemljevidih</small></span></a>
+      </div>
+    </div>
+    <div class="job rvx" id="zaposlitev"><div><b>Zaposlitev</b><span>Trenutno nimamo razpisanih prostih delovnih mest. Odprto prijavo lahko pošljete na prodaja@irbis.si.</span></div><a class="btn btn-line" href="mailto:prodaja@irbis.si?subject=Odprta%20prijava">Pošljite odprto prijavo</a></div>
+  </div>
+</section>
+<div class="vmod" id="vmod" role="dialog" aria-label="Predstavitveni video"><button type="button" id="vx" aria-label="Zapri">×</button><video id="vvid" controls preload="none" playsinline src="https://irbis.si/wp-content/uploads/2026/09/videoplayback.mp4"></video></div>
+
+<!-- CONTACT -->
+<section class="contact" id="povprasevanje">
+  <div class="wrap">
+        <div class="cgrid">
+      <div>
+        <div class="ey" style="font:400 13px 'DM Mono',monospace;color:var(--ink-2);margin-bottom:8px;display:flex;gap:8px;align-items:center"><i style="width:6px;height:6px;border-radius:50%;background:var(--red)"></i>Povpraševanje</div>
+        <h2>Vaš partner za profesionalno higieno</h2>
+        <p>Že več kot 30 let podjetjem pomagamo graditi učinkovite, zanesljive in trajnostne higienske sisteme.</p>
+        <dl class="cinfo">
+          <div><dt>Telefon</dt><dd><a href="tel:+38657100280">05 710 02 80</a></dd></div>
+          <div><dt>Podpora</dt><dd><a href="tel:040164760">040 164 760</a></dd></div>
+          <div><dt>E-pošta</dt><dd><a href="mailto:prodaja@irbis.si">prodaja@irbis.si</a></dd></div>
+          <div><dt>Naslov</dt><dd>IRBIS d.o.o. PE Trnovo, Vilharjeva cesta 40, 6250 Ilirska Bistrica</dd></div>
+          <div><dt>Trgovina</dt><dd>pon–pet 8h–14h</dd></div>
+          <div><dt>Pisarna</dt><dd>pon–pet 8h–16h</dd></div>
+        </dl>
+      </div>
+      <div class="flow" id="flow" aria-live="polite">
+        <div class="fprog" id="fprog"></div>
+        <div id="fbody" style="display:flex;flex-direction:column;flex:1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="Irbis-new.html"><img src="https://irbis.si/wp-content/themes/irbis/assets/images/irbis-logo.svg" alt="IRBIS"></a><p>Zanesljiv partner za profesionalno higieno.</p><div class="soc"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a></div></div>
+      <div><h4>Kontakt</h4><ul><li>05 710 02 80 · 040 164 760</li><li><a href="mailto:prodaja@irbis.si">prodaja@irbis.si</a></li><li>IRBIS d.o.o. PE TRNOVO<br>Vilharjeva cesta 40<br>6250 Ilirska Bistrica, Slovenija</li><li>Trgovina: pon–pet 8h–14h<br>Pisarna: pon–pet 8h–16h</li></ul></div>
+      <div><h4>O nas</h4><ul><li><a href="o-podjetju.html">O podjetju</a></li><li><a href="proizvodnja.html">Proizvodnja</a></li><li><a href="aktualno.html">Aktualno</a></li><li><a href="katalogi.html">Katalogi</a></li><li><a href="o-podjetju.html#zaposlitev">Zaposlitev</a></li><li><a href="#povprasevanje">Kontakt</a></li></ul></div>
+      <div><h4>Moj račun</h4><ul><li><a href="#">Moj račun</a></li><li><a href="Irbis-new.html#kategorije">Prodajni program</a></li><li><a href="#">Košarica</a></li><li><a href="#">Zaključek nakupa</a></li><li><a href="b2b-portal.html">B2B portal</a></li></ul></div>
+      <div><h4>Pogoji poslovanja</h4><ul><li><a href="#">Splošni pogoji</a></li><li><a href="#">Varstvo osebnih podatkov</a></li><li><a href="#">Piškotki</a></li><li><a href="#">Dostava in plačilo</a></li><li><a href="#">Nastavitve piškotkov</a></li></ul></div>
+    </div>
+    <div class="legal">© 2020 – 2026 IRBIS d.o.o. PE TRNOVO, Vse pravice pridržane.</div>
+  </div>
+</footer>
+
+<div class="back" id="back"></div>
+<aside class="drawer" id="drawer" aria-label="Košarica">
+  <div class="dh"><h3>Košarica</h3><button class="x" id="dclose" aria-label="Zapri">×</button></div>
+  <div class="ship"><span id="shipt">Brezplačna dostava nad 80 €</span><div class="bar2"><i id="shipb"></i></div></div>
+  <div class="dlist" id="dlist"></div>
+  <div class="dfoot"><div class="t"><span>Skupaj z DDV</span><b class="num" id="dtot">0,00 €</b></div><button class="btn btn-red btn-lg" id="checkout">Na blagajno</button></div>
+</aside>
+<button class="notesbtn" id="notesbtn" aria-pressed="false"><i></i>UX opombe</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="irbis-data.js"></script>
+<script>
+const _qs=document.querySelector.bind(document);document.querySelector=s=>{let e=_qs(s);if(!e){e=document.createElement('div');e.append(document.createTextNode(''),document.createElement('i'))}return e};
+const $=s=>document.querySelector(s), U='https://irbis.si/wp-content/uploads/';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+const eur=v=>{const [a,b]=v.toFixed(2).split('.');return a.replace(/\B(?=(\d{3})+$)/g,'.')+','+b+' €'};
+
+/* ---- izdelki (z irbis.si) ---- */
+const P={
+ sh334:['SH334 5L',46.85,0,'2026/10/220866-223x300.jpg'],
+ sh734:['SH734 10L',139.08,0,'2026/10/220865-224x300.jpg'],
+ dh03:['DH03 GUARD 360 1L',10.71,0,'2026/10/220858-155x300.jpg'],
+ gh02:['GH02 MAC MULTI DEGREASE 1L',5.89,0,'2026/10/220914-169x300.jpg'],
+ sh02:['SH02 GLASS 1L trigger',5.45,0,'2026/10/220846-173x300.jpg'],
+ pz:['PROPAP BRISAČE ZLOŽENKE V 24, 3150/1',42.98,0,'2026/10/007274-1-300x300.jpg'],
+ pi:['PROPAP BRISAČA INDUSTRIJSKA SUPER',14.46,0,'2026/10/050174-300x300.jpg'],
+ pj:['PROPAP TOAL. PAPIR JUMBO MINI 180, 12/1',37.00,0,'2026/10/02020S-1-300x300.jpg'],
+ bio:['TOAL. PAPIR BIOTECH 3S 56/1',52.19,0,'2026/01/417817-1-300x141.jpg'],
+ auto:['BRISAČE AUTOCUT DISSOLVE TECH MATIC 6/1',74.84,0,'2026/01/416598-1-300x235.jpg'],
+ rocaj:['ROČAJ TELESKOP 2 x 75cm',10.63,12.51,'2026/06/060686-2-185x300.jpg'],
+ ninja:['POMIVALEC STEKLA NINJA 35 cm, Unger',13.28,17.71,'2026/06/060685-1-300x225.png'],
+ smk:['SMETIŠNICA KOVINSKA Z ROČAJEM',25.98,0,'2026/06/060118-1-300x300.jpg'],
+ smm:['SMETIŠNICA Z METLO SIMPLY ZAPRTA',15.58,38.95,'2026/06/060024-1-300x300.jpg'],
+ gaza:['GAZA FLORTEX 60 cm',14.70,0,'2026/04/060018-1-300x300.jpg'],
+ vrecka:['Vrečka za sesalnik Nilfisk Buddy II 4/1',30.48,33.87,'2026/01/040435.1-1-300x300.jpg'],
+ buddy:['Nilfisk mokro suhi sesalnik BuddyII 18EU',134.20,164.74,'2026/01/040435-1-245x300.jpg'],
+ fm400:['NILFISK ribarica FM 400 L za čiščenje',2368.26,0,'2026/01/040427.1-1-300x300.jpg',1],
+ car:['NILFISK/VIPER ekstrakcijski stroj CAR275',1837.93,0,'2026/01/040432-1-300x300.jpg',1],
+ prem:['NILFISK visokotlačni stroj PREMIUM190-12',1329.31,0,'2026/01/040431.1-1-300x300.jpg',1],
+ ptr:['PODAJALNIK TOAL.PAP. ROLA FULL TECH',45.75,0,'2026/01/416154-1-300x300.jpg'],
+ milnik:['MILNIK PENILNIK KARTUŠA 500 ml',44.78,0,'2026/01/416150-1-300x300.jpg'],
+ pbz:['PODAJALNIK BRISAČ ZLOŽENK C/Z',50.35,0,'2026/01/416152-1-254x300.jpg'],
+ ptl:['PODAJALNIK TOAL.PAP. LISTIČI',32.51,0,'2026/01/416147-1-300x300.jpg'],
+ pbc:['PODAJALNIK BRISAČ CENTRAL MIDI',54.99,0,'2026/01/416144-1-236x300.jpg'],
+ vms:['ROKAVICE VILEDA MULTIPURPOSE RUMENE S',2.38,2.85,'2026/06/480026-1-300x300.jpg'],
+ derma:['PROHYGIENE DERMA premium skin care 200ml',3.33,0,'2026/04/220798-1-285x300.jpg'],
+ inox:['INOX DRŽALO HC 500 ml',19.76,0,'2026/04/040159-1-196x300.jpg'],
+ vhl:['ROKAVICE VILEDA HEAVY DUTY L',4.88,0,'2026/01/480032-1-205x300.jpg'],
+ vhxl:['ROKAVICE VILEDA HEAVY DUTY XL',3.56,5.62,'2026/01/480033-1-205x300.jpg'],
+ promo1:['PROMO PAKET Daily clean 6/1',19.75,39.50,'2026/10/220600.1-300x225.png'],
+ promo2:['PROMO PAKET Clean & Protect 6/1',19.75,39.50,'2026/10/220600-300x224.jpg'],
+ dh02d:['DH02 DEZINSEPT DERM+ 500 ml dozirka',6.03,11.38,'2026/01/220459-1-222x300.jpg'],
+ dh01:['DH01 DESINEX+ 1L pršilka',8.02,12.03,'2026/01/220209-1-198x300.jpg'],
+ dh02:['DH02 DEZINSEPT DERM+ 500 ml',5.94,11.17,'2026/01/220214-1-222x300.jpg']
+};
+const CATS=[
+ ['Čiščenje in higiena','2026/07/irbis-professional-150x150.png',['sh334','sh734','dh03','gh02','sh02'],['Kuhinje in živilski obrati','Površine in tla','Sanitarije in kopalnice','EKO čistila','Specialna čistila','Dezinfekcija','Pranje in nega perila','Dišave in osvežilci']],
+ ['Papirna galanterija','2026/07/Izdelek-brez-naslova-33-150x150.png',['pz','pi','pj','bio','auto'],['Papirnate brisače','PROPAP brisače','Toaletni papir','Medicinske role in podloge','Drugi papirni izdelki']],
+ ['Pripomočki za čiščenje','2026/07/Izdelek-brez-naslova-28-150x150.png',['rocaj','ninja','smk','smm','gaza'],['Krpe in gobice','Metle in omela','Krpe in sistemi za čiščenje tal','Pripomočki za čiščenje stekel','Čistilni vozički in oprema','Filci','Vreče za odpadke','Drugi čistilni pripomočki']],
+ ['Čistilni stroji in sesalniki','2026/07/Izdelek-brez-naslova-29-150x150.png',['vrecka','buddy','fm400','car','prem'],['Sesalniki','Stroji za čiščenje tal','Visokotlačni čistilci','Dodatki in rezervni deli']],
+ ['Podajalniki in sanitarna oprema','2026/07/Izdelek-brez-naslova-30-150x150.png',['ptr','milnik','pbz','ptl','pbc'],['Podajalniki papirnatih brisač','Podajalniki toaletnega papirja','Milniki in penilniki','Koši za odpadke','Druga sanitarna oprema']],
+ ['Osebna nega in higiena','2026/07/Izdelek-brez-naslova-31-150x150.png',['vms','derma','inox','vhl','vhxl'],['Mila in higiena rok','Nega kože','Osebna zaščita','Hotelska kozmetika','Drugi izdelki za nego']]
+];
+const SALE=['promo1','promo2','dh02d','dh01','dh02'];
+
+/* ---- košarica ---- */
+for(const k in (window.IRBIS_D||{})){const v=IRBIS_D[k];if(!P[k])P[k]=[v.n,v.p,v.o,v.i,/stroji-za-ciscenje-tal|visokotlacni-cistilci/.test(v.c.join(' '))?1:0]}
+const C={},FREE=80;
+try{Object.assign(C,JSON.parse(localStorage.getItem('irbisC')||'{}'));for(const k in C)if(!P[k])delete C[k]}catch(e){}
+const cnt=()=>Object.values(C).reduce((a,b)=>a+b,0),tot=()=>Object.entries(C).reduce((a,[k,q])=>a+P[k][1]*q,0);
+const shipMsg=()=>{const r=FREE-tot();return r>0?'Do brezplačne dostave še '+eur(r):'Dostava je brezplačna'};
+function renderCart(){
+  try{localStorage.setItem('irbisC',JSON.stringify(C))}catch(e){}
+  const t=tot(),ids=Object.keys(C),cc=$('#cc');cc.textContent=cnt();cc.classList.remove('bump');void cc.offsetWidth;cc.classList.add('bump');
+  $('#shipt').textContent=ids.length?shipMsg():'Brezplačna dostava nad 80 €';
+  $('#shipb').style.width=Math.min(100,t/FREE*100)+'%';$('#shipb').parentElement.classList.toggle('ok',t>=FREE);
+  $('#dlist').innerHTML=ids.length?ids.map(id=>`<div class="drow"><div class="im"><img src="${U+P[id][3]}" alt=""></div><div><b>${P[id][0]}</b><div class="qty"><button data-q="${id},-1" aria-label="Manj">−</button><span class="num">${C[id]}</span><button data-q="${id},1" aria-label="Več">+</button></div></div><span class="num pr">${eur(P[id][1]*C[id])}</span></div>`).join(''):'<p class="empty">V košarici ni izdelkov.</p>';
+  $('#dtot').textContent=eur(t);
+}
+function addQty(id,q){C[id]=(C[id]||0)+q;if(C[id]<=0)delete C[id];renderCart()}
+function add(ids,btn){ids=[].concat(ids);ids.forEach(id=>addQty(id,1));
+  toast((ids.length>1?`Dodano: ${ids.length} ${ids.length===2?'izdelka':'izdelki'}`:'Dodano: '+P[ids[0]][0])+' · '+shipMsg());
+  if(btn){const o=btn.innerHTML;btn.classList.add('done');btn.textContent='Dodano';setTimeout(()=>{btn.classList.remove('done');btn.innerHTML=o},1400)}}
+const setCart=o=>document.body.classList.toggle('cart',o);
+$('#cartbtn').onclick=()=>setCart(true);$('#dclose').onclick=$('#back').onclick=()=>setCart(false);
+$('#checkout').onclick=()=>toast('Blagajna ni del prikaza');
+$('#dlist').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const [id,q]=b.dataset.q.split(',');addQty(id,+q)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){e.preventDefault();add(b.dataset.add.split(','),b)}});
+renderCart();$('#cc').classList.remove('bump');
+
+/* ---- kartice ---- */
+function card(id){const [n,p,old,img,ask]=P[id],pct=old?Math.round((1-p/old)*100):0,m=n.match(/^([A-Z]{2}\d{2,3})\s(.+)/);
+  return `<article class="card"><div class="ph">${old?`<span class="badge">−${pct}%</span>`:''}<img loading="lazy" src="${U+img}" alt="${n}"></div>
+  <div class="bd"><h3>${m?`<span class="code">${m[1]}</span>${m[2]}`:n}</h3><div class="price num"><b>${eur(p)}</b>${old?`<s>${eur(old)}</s>`:''}<small>${old?`<i class="save">Prihranite ${eur(old-p)}</i> · `:''}Cena z DDV</small></div>
+  ${ask?`<a class="btn btn-line btn-sm" href="#povprasevanje" data-topic="stroj">Pošljite povpraševanje</a>`:`<button class="btn btn-ink btn-sm" data-add="${id}"><svg class="i"><use href="#icart"/></svg>Dodaj v košarico</button>`}</div></article>`}
+let tab=0;
+const SPRAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h6l1.5 3v7a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7zM9.5 10V7h3v3M8 4h6v3H8zM8 7l-2 3M14 5.2h2M18.5 3.3v.01M19.7 5.2v.01M18.5 7.1v.01M8.6 15.5h4.8"/></svg>';
+function renderTiles(){
+  $('#ctiles').innerHTML=CATS.map((c,i)=>`<button class="ctile" data-c="${i}"><i class="no mono">0${i+1}</i><i class="ic">${i?`<img src="${U+c[1]}" alt="">`:SPRAY}</i><i class="tx"><b>${c[0]}</b><span>${c[3].slice(0,3).join(', ')}</span><em>${c[3].length} podkategorij <i class="ar"><svg class="i"><use href="#arrow"/></svg></i></em></i></button>`).join('');
+}
+function renderPicks(){
+  $('#ptabs').innerHTML=CATS.map((c,i)=>`<button class="ptab" role="tab" aria-selected="${i===tab}" data-t="${i}">${c[0]}</button>`).join('');
+  $('#grid').innerHTML=CATS[tab][2].map(card).join('');
+  $('#allcat').firstChild.textContent='Prikaži vse: '+CATS[tab][0]+' ';$('#allcat').href='izdelki.html?k='+encodeURIComponent(CATS[tab][0]);
+}
+$('#ptabs').onclick=e=>{const b=e.target.closest('.ptab');if(!b)return;tab=+b.dataset.t;renderPicks()};
+$('#ctiles').onclick=e=>{const b=e.target.closest('.ctile');if(!b)return;tab=+b.dataset.c;renderPicks();$('#izbor').scrollIntoView()};
+renderTiles();renderPicks();
+
+/* ---- akcije ---- */
+$('#rail').innerHTML=SALE.map(card).join('');
+const railBy=d=>{const r=$('#rail');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+16),behavior:'smooth'})};
+$('#rprev').onclick=()=>railBy(-1);$('#rnext').onclick=()=>railBy(1);
+(()=>{const id=SALE[0],[n,p,old,img]=P[id];
+  $('#hdeal').innerHTML=`<div class="top"><span class="tg">Izpostavljena akcija</span><span class="left num" id="hcd"></span></div>
+  <div class="ph"><span class="badge">−${Math.round((1-p/old)*100)}%</span><img src="${U+img.replace('-300x225','')}" onerror="this.onerror=null;this.src='${U+img}'" alt="${n}"></div>
+  <h3>${n}</h3><div class="price num"><b>${eur(p)}</b><s>${eur(old)}</s><small><i class="save">Prihranite ${eur(old-p)}</i> · Cena z DDV</small></div>
+  <button class="btn btn-red" data-add="${id}"><svg class="i"><use href="#icart"/></svg>Dodaj v košarico</button>
+  <a class="all" href="Irbis-new.html#akcije">Vseh ${SALE.length} akcij <svg class="i"><use href="#arrow"/></svg></a>`})();
+const END=new Date(2026,10,30,23,59,59);
+function tick(){const d=Math.max(0,END-Date.now()),D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
+  $('#cd').innerHTML=[[D,'dni'],[H,'ur'],[M,'min'],[S,'s']].map(([v,l])=>`<div><b class="num">${String(v).padStart(2,'0')}</b><small>${l}</small></div>`).join('');
+  $('#hcd').textContent=d?`Še ${D} dni ${H} h`:'Akcija je končana'}
+tick();setInterval(tick,1000);
+
+/* ---- mega meni ---- */
+const MDESC={'Čiščenje in higiena':'Profesionalna čistila in razkužila za kuhinje, sanitarije, tla in druge površine. Koncentrati za dozirne sisteme in izdelki za ročno uporabo.','Papirna galanterija':'Papirnate brisače, toaletni papir in drugi papirni izdelki za poslovne prostore, v velikih pakiranjih za podajalnike.','Pripomočki za čiščenje':'Krpe, gobice, sistemi za čiščenje tal, pripomočki za stekla, čistilni vozički in vreče za odpadke.','Čistilni stroji in sesalniki':'Sesalniki, stroji za čiščenje tal in visokotlačni čistilci. Pri večini strojev pošljemo ponudbo s svetovanjem.','Podajalniki in sanitarna oprema':'Podajalniki brisač in toaletnega papirja, milniki, penilniki in koši za sanitarne prostore.','Osebna nega in higiena':'Mila, razkužila in nega kože, osebna zaščita ter hotelska kozmetika.'};
+let mc=0;
+$('#megain').innerHTML=`<div class="mgrid"><div class="mrail" role="tablist" aria-label="Kategorije">${CATS.map((c,i)=>`<button class="mcat" type="button" role="tab" data-m="${i}"><i class="mi">${i?`<img src="${U+c[1]}" alt="">`:SPRAY}</i><span><b>${c[0]}</b><small>${c[3].length} podkategorij</small></span><svg class="i"><use href="#right"/></svg></button>`).join('')}</div><div class="mpane" id="mpane"></div><aside class="mfeat" id="mfeat"></aside></div>
+ <div class="mfoot"><a class="s" href="Irbis-new.html#akcije">Akcije</a><a href="izdelki.html?f=novo">Novo v ponudbi</a><a href="izdelki.html?f=outlet">Outlet</a><a href="katalogi.html">Katalogi</a><a class="help" href="resitve.html#carovnik"><span>Ne veste, kaj potrebujete? <b>Poiščite po težavi</b></span><svg class="i"><use href="#arrow"/></svg></a></div>`;
+function renderMega(i){mc=i;const c=CATS[i],f=c[2].find(id=>!P[id][4]&&P[id][2])||c[2].find(id=>!P[id][4])||c[2][0],[n,p,old,img]=P[f];
+  document.querySelectorAll('.mcat').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  const mp=$('#mpane');mp.classList.remove('sw');void mp.offsetWidth;mp.classList.add('sw');
+  mp.innerHTML=`<div class="mhd"><div><small>0${i+1} / 0${CATS.length}</small><h3>${c[0]}</h3><p class="mds">${MDESC[c[0]]||""}</p></div><a class="mall" href="izdelki.html?k=${encodeURIComponent(c[0])}">Vse v kategoriji<svg class="i"><use href="#arrow"/></svg></a></div><ul class="msub">${c[3].map(s=>`<li><a href="izdelki.html?k=${encodeURIComponent(c[0])}&s=${encodeURIComponent(s)}">${s}<svg class="i"><use href="#right"/></svg></a></li>`).join('')}</ul>`;
+  $('#mfeat').innerHTML=`<span class="lbl">${old?'V akciji':'Iz kategorije'}</span><div class="im"><img src="${U+img}" alt=""></div><b>${n}</b><div class="pr num">${eur(p)}${old?`<s>${eur(old)}</s>`:''}</div><button class="btn btn-ink btn-sm" data-add="${f}"><svg class="i"><use href="#icart"/></svg>Dodaj v košarico</button>`}
+renderMega(0);
+$('#megain').addEventListener('mouseover',e=>{const b=e.target.closest('.mcat');if(b&&+b.dataset.m!==mc)renderMega(+b.dataset.m)});
+$('#megain').addEventListener('focusin',e=>{const b=e.target.closest('.mcat');if(b&&+b.dataset.m!==mc)renderMega(+b.dataset.m)});
+$('#megain').addEventListener('click',e=>{const b=e.target.closest('.mcat');if(b)renderMega(+b.dataset.m)});
+const mega=$('#mega'),sb=$('#shopbtn');
+function setMega(o){mega.classList.toggle('on',o);sb.setAttribute('aria-expanded',o)}
+sb.onclick=e=>{e.stopPropagation();setMega(!mega.classList.contains('on'))};
+document.addEventListener('click',e=>{if(!e.target.closest('#mega')||e.target===mega)setMega(false);else if(e.target.closest('a'))setMega(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMega(false);
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#searchi').focus()}});
+$('#searchf').onsubmit=e=>{e.preventDefault();location.href='izdelki.html?q='+encodeURIComponent($('#searchi').value.trim())};
+$('#noticex').onclick=()=>$('#notice').hidden=true;
+
+/* ---- čarovnik ---- */
+const SOL={
+ mast:{t:'Maščoba na napi in štedilniku',why:'GH02 MAC Multi Degrease je zasnovan za zahtevno odstranjevanje maščob in trdovratnih nečistoč s pralnih površin, kjer običajna čistila niso dovolj. Maščobo topi in emulgira ter skrajša čas čiščenja.',p:['gh02','pi'],re:/mast|masc|odmasc|razmasc|napa|stedilnik|friteza|pecic|gril/},
+ pult:{t:'Čiste in razkužene delovne površine',why:'DH03 Guard 360 združuje čiščenje in dezinfekcijo v enem izdelku. Primeren je za kuhinjske in delovne površine, opremo, tla in sanitarije.',p:['dh03','pz'],re:/pult|delovn|povrsin|miz|haccp/},
+ steklo:{t:'Lise in prstni odtisi na steklu',why:'SH02 Glass hitro odstrani prstne odtise in maščobne obloge ter se posuši brez lis in brez dodatnega izpiranja. Pripravljen je za takojšnjo uporabo.',p:['sh02','ninja'],re:/stekl|okn|ogledal|lis|izlog/},
+ wc:{t:'Higiena sanitarij',why:'DH03 Guard 360 čisti in dezinficira vse vodoodporne površine, tudi v sanitarnih prostorih. Zraven sodi toaletni papir v podajalniku.',p:['dh03','pj'],re:/wc|stranisc|sanitar|toalet|skoljk|kopalnic/},
+ roke:{t:'Dezinfekcija in higiena rok',why:'DH02 Dezinsept Derm+ je hitro delujoče alkoholno sredstvo za dezinfekcijo rok z negovalnimi komponentami za vsakodnevno uporabo.',p:['dh02d','milnik'],re:/rok|mil|umival/},
+ tla:{t:'Zaščita in sijaj tal (PVC, linolej, guma)',why:'SH334 je sredstvo za premazovanje tal z visoko svetlečim premazom, ki ne drsi in je obstojno na širok spekter razkužil. Posebej primerno za uporabo v zdravstvu.',p:['sh334','gaza'],re:/tla|tal\b|pod\b|linolej|pvc|premaz|hodnik/},
+ dotik:{t:'Hitra dezinfekcija površin',why:'DH01 Desinex+ je alkoholno dezinfekcijsko sredstvo z baktericidnim, fungicidnim in virucidnim delovanjem. Uporablja se nerazredčen, priprava raztopine ni potrebna.',p:['dh01','vhl'],re:/razkuz|dezinf|bakterij|virus|kljuk|okuzb/},
+ prep:{t:'Globinsko čiščenje preprog in sesanje',why:'Za tekstilne talne obloge je v ponudbi ekstrakcijski stroj Nilfisk/Viper CAR275, za vsakodnevno mokro in suho sesanje pa Nilfisk Buddy II.',p:['buddy','car'],re:/preprog|tepih|tekstil|sesa|oblazin/}
+};
+const ROOMS={
+ kuhinja:['Kuhinja',[['mast',54,26],['pult',22.5,56],['roke',82.5,54.5],['tla',50,92]]],
+ kopalnica:['Kopalnica',[['steklo',51,29],['wc',17.5,69],['roke',51,55],['tla',50,92]]],
+ restavracija:['Restavracija',[['pult',31,60],['steklo',19,30],['mast',78,48],['tla',52.5,92]]],
+ soba:['Hotelska soba',[['prep',50,90.5],['dotik',15.5,58],['steklo',85,32]]]
+};
+/* Fotografija namesto ilustracije: IMG.kuhinja='kuhinja.jpg' */
+const IMG={};
+const SV=b=>'<svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="480" fill="#eef0f2"/><rect y="390" width="800" height="90" fill="#e2e5e9"/><g fill="#fff" stroke="#2a2e35" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+b+'<path d="M0 390H800" fill="none"/></g></svg>';
+const TILES='<g stroke="#dfe2e6" stroke-width="1" fill="none">'+Array.from({length:19},(_,i)=>`<path d="M${40+i*40} 0V390"/>`).join('')+Array.from({length:9},(_,i)=>`<path d="M0 ${30+i*40}H800"/>`).join('')+'</g>';
+const SCN={
+ kuhinja:SV(TILES+
+  '<path d="M400 0h60v80h-60z" fill="#d9dde2"/><path d="M330 80h200l30 80H300z" fill="#d9dde2"/><path d="M300 160h260v14H300z"/>'+
+  '<path d="M330 280h200v110H330z"/><path d="M320 268h220v12H320z" fill="#d9dde2"/><rect x="350" y="305" width="160" height="70" rx="4" fill="#eef0f2"/><path d="M365 320h130"/><g fill="#2a2e35"><circle cx="370" cy="261" r="3"/><circle cx="410" cy="261" r="3"/><circle cx="450" cy="261" r="3"/><circle cx="490" cy="261" r="3"/></g><path d="M355 268v-6h50v6M455 268v-6h50v6" fill="none"/>'+
+  '<path d="M60 292h240v98H60z"/><path d="M50 280h260v12H50z" fill="#d9dde2"/><path d="M140 292v98M220 292v98M90 318h20M170 318h20M250 318h20" fill="none"/><rect x="90" y="266" width="90" height="14" rx="3" fill="#d9dde2"/><path d="M230 280v-34h34v34" fill="#eef0f2"/>'+
+  '<path d="M570 292h200v98H570z"/><path d="M560 280h220v12H560z" fill="#d9dde2"/><path d="M610 280v10h100v-10" fill="#eef0f2"/><path d="M660 280v-40h-26v10" fill="none" stroke-width="4"/><path d="M670 292v98" fill="none"/>'+
+  '<path d="M70 110h200v10H70z" fill="#d9dde2"/><rect x="90" y="70" width="26" height="40" rx="4"/><rect x="126" y="62" width="30" height="48" rx="4"/><rect x="166" y="76" width="24" height="34" rx="4"/><rect x="200" y="66" width="28" height="44" rx="4"/><path d="M96 86h14M133 82h16M206 84h16" stroke="#D82129"/>'),
+ kopalnica:SV(TILES+
+  '<rect x="320" y="60" width="180" height="150" rx="6" fill="#f8f9fa"/><path d="M345 180l60-90M390 185l40-60" fill="none" stroke="#c9ced5"/>'+
+  '<path d="M290 270h240v22H290z" fill="#d9dde2"/><path d="M350 270q60 34 120 0" fill="#eef0f2"/><path d="M410 270v-30h-22v8" fill="none" stroke-width="4"/><path d="M300 292h220v98H300z"/><path d="M410 292v98M370 330h14M436 330h14" fill="none"/><rect x="540" y="228" width="20" height="42" rx="4"/><path d="M546 228v-8h8v8" fill="none"/>'+
+  '<path d="M100 250h80v60h-80z"/><path d="M96 244h88v10H96z" fill="#d9dde2"/><path d="M92 310h110q0 50-55 50T92 310z"/><path d="M130 360v30h34v-30" /><path d="M215 300h34v44h-34z"/><circle cx="232" cy="322" r="9" fill="#eef0f2"/>'+
+  '<path d="M590 40h180v350H590z" fill="#f8f9fa" opacity=".75"/><path d="M680 40v350" fill="none"/><path d="M700 80v60M720 70v40" fill="none" stroke="#c9ced5"/><path d="M672 200v40" fill="none" stroke-width="4"/><path d="M735 60h20v14h-20zM745 74v18" fill="none"/>'),
+ restavracija:SV(
+  '<rect x="50" y="60" width="200" height="170" rx="4" fill="#f8f9fa"/><path d="M150 60v170M50 145h200M80 200l50-80M180 210l40-60" fill="none" stroke="#c9ced5"/><path d="M40 230h220v10H40z" fill="#d9dde2"/>'+
+  '<path d="M120 300h260v14H120z" fill="#d9dde2"/><path d="M240 314h20v66h-20zM200 380h100v10H200z"/><path d="M60 330h56v10H60zM66 340v50M110 340v50M60 330v-60h8v60" /><path d="M384 330h56v10h-56zM390 340v50M434 340v50M440 330v-60h-8v60"/><path d="M200 300v-18h16v18M280 300q12-22 24 0" fill="#eef0f2"/>'+
+  '<path d="M480 250h290v16H480z" fill="#d9dde2"/><path d="M490 266h270v124H490z"/><path d="M520 290h210v76H520z" fill="#eef0f2"/><rect x="580" y="186" width="90" height="64" rx="6"/><path d="M596 250v-22h20v22M634 250v-22h20v22" fill="#eef0f2"/><circle cx="625" cy="204" r="6" fill="#eef0f2"/><path d="M700 250v-34h16v34M726 250v-26h14v26" fill="#eef0f2"/><path d="M500 110h250v10H500z" fill="#d9dde2"/><path d="M520 110v-34h18v34M552 110v-44h18v44M584 110v-30h18v30M650 110v-40h18v40M690 110v-28h18v28" fill="#f8f9fa"/>'),
+ soba:SV(
+  '<rect x="600" y="60" width="160" height="190" rx="4" fill="#f8f9fa"/><path d="M680 60v190M620 210l50-90M700 220l40-70" fill="none" stroke="#c9ced5"/><path d="M584 50v210M776 50v210" fill="none" stroke-width="6" stroke="#c9ced5"/>'+
+  '<rect x="240" y="170" width="320" height="100" rx="8" fill="#d9dde2"/><path d="M230 270h340v70H230z"/><path d="M230 300h340" fill="none"/><rect x="262" y="236" width="120" height="40" rx="12"/><rect x="418" y="236" width="120" height="40" rx="12"/><path d="M240 340v50M560 340v50" fill="none"/><path d="M230 300h340v40H230z" fill="#eef0f2"/>'+
+  '<path d="M40 290h170v12H40z" fill="#d9dde2"/><path d="M50 302v88M200 302v88M50 330h150" fill="none"/><rect x="90" y="240" width="70" height="46" rx="4"/><path d="M110 286h30v4h-30z"/><path d="M176 290v-40q0-12 12-12" fill="none"/>'+
+  '<ellipse cx="400" cy="436" rx="260" ry="30" fill="#d9dde2"/><ellipse cx="400" cy="436" rx="220" ry="20" fill="none" stroke="#c9ced5"/>'+
+  '<rect x="60" y="80" width="110" height="80" rx="4" fill="#f8f9fa"/><path d="M75 140l30-30 20 18 16-12 20 24" fill="none" stroke="#c9ced5"/>')
+};
+let room='kuhinja',cur='mast';
+function renderWiz(){
+  $('#wtabs').innerHTML=Object.entries(ROOMS).map(([k,r])=>`<button class="wtab" data-r="${k}" aria-pressed="${k===room}">${r[0]}</button>`).join('');
+  $('#scene').innerHTML=(IMG[room]?`<img src="${IMG[room]}" alt="${ROOMS[room][0]}">`:SCN[room])+'<span class="scap mono">'+ROOMS[room][0]+' · kliknite na piko</span>';
+  document.querySelectorAll('#stage .pin').forEach(p=>p.remove());
+  ROOMS[room][1].forEach(([id,x,y],i)=>{const b=document.createElement('button');b.className='pin'+(id===cur?' on':'');b.dataset.s=id;b.dataset.label=SOL[id].t;b.setAttribute('aria-label',SOL[id].t);b.textContent=i+1;b.style.left=x+'%';b.style.top=y+'%';$('#stage').appendChild(b)});
+  const s=SOL[cur];
+  $('#sol').innerHTML=`<span class="where">Rešitev · ${ROOMS[room][0]}</span><h3>${s.t}</h3><p class="why">${s.why}</p>
+   <h4>Priporočeni izdelki</h4>${s.p.map(id=>{const [n,p,old,img,ask]=P[id],m=n.match(/^([A-Z]{2}\d{2,3})\s(.+)/);return `<div class="prow"><div class="im"><img src="${U+img}" alt=""></div><div class="tx"><b>${m?`<span class="code">${m[1]}</span><span class="nm">${m[2]}</span>`:n}</b><div class="pb"><span class="pr num">${eur(p)}<small>${old?`prej ${eur(old)} · `:''}z DDV</small></span>${ask?`<a class="btn btn-line btn-sm" href="#povprasevanje" data-topic="stroj">Povpraševanje</a>`:`<button class="btn btn-line btn-sm" data-add="${id}">Dodaj</button>`}</div></div></div>`}).join('')}
+   ${s.p.every(id=>!P[id][4])?`<div class="foot"><button class="btn btn-red" data-add="${s.p.join(',')}"><svg class="i"><use href="#icart"/></svg>Dodaj oba v košarico</button></div>`:''}`;
+}
+function pick(id,r){cur=id;if(r)room=r;else if(!ROOMS[room][1].some(p=>p[0]===id))room=Object.keys(ROOMS).find(k=>ROOMS[k][1].some(p=>p[0]===id));renderWiz()}
+$('#wtabs').onclick=e=>{const b=e.target.closest('.wtab');if(!b)return;room=b.dataset.r;cur=ROOMS[room][1][0][0];renderWiz()};
+$('#stage').addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)pick(b.dataset.s,room)});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const CHL={mast:'Maščoba',pult:'Delovne površine',steklo:'Steklo in ogledala',wc:'Sanitarije',roke:'Higiena rok',tla:'Tla',dotik:'Dezinfekcija površin',prep:'Preproge'};
+function renderChips(){const here=ROOMS[room][1].map(p=>p[0]);
+  $('#aichips').innerHTML=[...here,...Object.keys(SOL).filter(k=>!here.includes(k))].map(k=>{const i=here.indexOf(k),r=i<0?Object.values(ROOMS).find(r=>r[1].some(p=>p[0]===k))[0]:ROOMS[room][0];
+    return `<button class="ptile${k===cur?' on':''}" type="button" data-s="${k}"><i class="pn${i<0?' o':''}">${i<0?'<svg class="i"><use href="#right"/></svg>':i+1}</i><span><b>${CHL[k]}</b><small>${r}</small></span></button>`}).join('')}
+const solView=()=>{const r=$('#sol').getBoundingClientRect();if(r.top<120||r.top>innerHeight*(innerWidth<900?.4:.7))$('#sol').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+$('#aichips').onclick=e=>{const b=e.target.closest('.ptile');if(b){pick(b.dataset.s);const c=$('#aichips'),o=c.querySelector('.on');if(o)c.scrollLeft=o.offsetLeft-c.offsetLeft-16;solView()}};
+$('#stage').addEventListener('click',e=>{if(e.target.closest('.pin')&&innerWidth<900)solView()});
+const _rw=renderWiz;renderWiz=function(){_rw();renderChips()};
+renderWiz();
+
+/* ---- B2B hitro naročanje ---- */
+$('#lthumbs').innerHTML=['sh02','gh02','pz','dh03'].map(id=>`<i><img src="${U+P[id][3]}" alt=""></i>`).join('');
+$('#reorder').onclick=e=>add(['sh02','gh02','pz','dh03'],e.currentTarget);
+$('#qo').onsubmit=e=>{e.preventDefault();const c=norm($('#qoc').value.trim()),q=Math.max(1,+$('#qoq').value||1);if(!c)return;
+  const id=Object.keys(P).find(k=>norm(P[k][0]).startsWith(c));
+  if(!id)return toast('Šifre '+c.toUpperCase()+' ni v prikazu. Poskusite SH02, GH02 ali DH03');
+  addQty(id,q);toast('Dodano: '+q+' × '+P[id][0]);$('#qoc').value=''};
+
+/* ---- povpraševanje po korakih ---- */
+const TOP={
+ b2b:['Ponudbo za podjetje','B2B račun in pogodbene cene','V kateri dejavnosti delate?',['Gostinstvo','Hotelirstvo','Industrija','Zdravstvo','Facility management','Drugo'],'brief'],
+ stroj:['Čistilni stroj ali opremo','Sesalniki, stroji za tla, podajalniki','Kaj vas zanima?',['Sesalniki','Stroji za čiščenje tal','Visokotlačni čistilci','Podajalniki in sanitarna oprema','Ne vem, svetujte mi'],'vac'],
+ znamka:['Lastno blagovno znamko','Razvoj in proizvodnja za partnerje','Kaj bi radi proizvajali?',['Čistila','Dezinfekcijska sredstva','Izdelke za osebno nego','Drugo'],'tag'],
+ svet:['Pomoč pri izbiri izdelkov','Svetovalec predlaga rešitev','Za kateri prostor gre?',['Kuhinja','Sanitarije','Tla','Steklene površine','Cel objekt'],'chat'],
+ drugo:['Nekaj drugega','Opišite z besedami','Kako vam lahko pomagamo?',[],'dots']
+};
+const F={step:1,topic:null,det:[],msg:'',c:{}};
+const esc=v=>String(v||'').replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
+function renderFlow(){
+  $('#fprog').innerHTML=['Potreba','Podrobnosti','Kontakt'].map((l,i)=>`<div class="${F.step===i+1?'on':F.step>i+1?'ok':''}"><span class="mono">0${i+1}</span>${l}</div>`).join('');
+  const b=$('#fbody'),t=F.topic&&TOP[F.topic];
+  if(F.step===1)b.innerHTML=`<div class="fstep"><h3>Kaj potrebujete?</h3><p>Izberite, kar je najbližje. Naslednji korak se prilagodi izbiri.</p><div class="opts">${Object.entries(TOP).map(([k,v])=>`<button class="opt" type="button" data-topic="${k}" aria-pressed="${k===F.topic}"><i class="oi"><svg class="i"><use href="#${v[4]}"/></svg></i><i class="ot"><b>${v[0]}</b><span>${v[1]}</span></i><svg class="i oa"><use href="#right"/></svg></button>`).join('')}</div><div class="fcall"><svg class="i"><use href="#phone"/></svg><span>Raje pokličete? <a href="tel:+38657100280">05 710 02 80</a></span><span class="sep">ali mobitel</span><a href="tel:+38640164760">040 164 760</a></div></div>`;
+  else if(F.step===2)b.innerHTML=`<div class="fstep"><h3>${t[2]}</h3><p>${t[3].length?'Izberete lahko več možnosti.':'Na kratko opišite, kaj potrebujete.'}</p>
+    ${t[3].length?`<div class="fchips">${t[3].map(o=>`<button class="chip${F.det.includes(o)?' on':''}" type="button" data-det="${o}">${o}</button>`).join('')}</div>`:''}
+    <label class="flab" for="fmsg">${t[3].length?'Želite kaj dodati? (neobvezno)':'Vaše sporočilo'}</label><textarea id="fmsg">${esc(F.msg)}</textarea>
+    <div class="fnav"><button class="btn btn-line" type="button" data-go="1">Nazaj</button><button class="btn btn-red" type="button" data-go="3">Naprej <svg class="i go"><use href="#arrow"/></svg></button></div></div>`;
+  else if(F.step===3)b.innerHTML=`<form class="fstep" id="fform" novalidate><h3>Kam naj odgovorimo?</h3><p>Podatke uporabimo samo za odgovor na to povpraševanje.</p>
+    <div class="ffields">${[['ime','Ime',1,'given-name','text'],['priimek','Priimek',1,'family-name','text'],['podjetje','Podjetje',0,'organization','text','full'],['email','E-pošta',1,'email','email'],['tel','Telefon',1,'tel','tel']].map(([k,l,r,a,ty,cl])=>`<label class="${cl||''}"><span>${l}${r?' <i>*</i>':''}</span><input name="${k}" type="${ty}" autocomplete="${a}" value="${esc(F.c[k])}"><small></small></label>`).join('')}</div>
+    <div class="fnav"><button class="btn btn-line" type="button" data-go="2">Nazaj</button><button class="btn btn-red">Oddaj povpraševanje</button></div></form>`;
+  else b.innerHTML=`<div class="fstep fdone"><div class="okic"><svg class="i"><use href="#check"/></svg></div><h3>Hvala, povpraševanje je oddano</h3><p>Prikaz delovanja, podatki se ne pošljejo nikamor.</p>
+    <dl class="fsum"><div><dt>Potreba</dt><dd>${t[0]}</dd></div>${F.det.length?`<div><dt>Podrobnosti</dt><dd>${F.det.join(', ')}</dd></div>`:''}${F.msg?`<div><dt>Sporočilo</dt><dd>${esc(F.msg)}</dd></div>`:''}<div><dt>Kontakt</dt><dd>${esc(F.c.ime)} ${esc(F.c.priimek)}${F.c.podjetje?', '+esc(F.c.podjetje):''}<br>${esc(F.c.email)} · ${esc(F.c.tel)}</dd></div></dl>
+    <div class="fnav"><button class="btn btn-line" type="button" data-reset>Novo povpraševanje</button></div></div>`;
+}
+function setTopic(k){if(F.topic!==k){F.det=[]}F.topic=k;F.step=2;renderFlow()}
+$('#flow').addEventListener('input',e=>{if(e.target.id==='fmsg')F.msg=e.target.value;else if(e.target.name)F.c[e.target.name]=e.target.value});
+$('#flow').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o)return setTopic(o.dataset.topic);
+  const d=e.target.closest('[data-det]');if(d){const v=d.dataset.det;F.det=F.det.includes(v)?F.det.filter(x=>x!==v):[...F.det,v];d.classList.toggle('on');return}
+  const g=e.target.closest('[data-go]');if(g){const to=+g.dataset.go;
+    if(to===3&&!TOP[F.topic][3].length&&!F.msg.trim()){$('#fmsg').focus();$('#fmsg').style.borderColor='var(--red)';return}
+    F.step=to;renderFlow();return}
+  if(e.target.closest('[data-reset]')){Object.assign(F,{step:1,topic:null,det:[],msg:'',c:{}});renderFlow()}
+});
+$('#flow').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;
+  [['ime','Vnesite ime'],['priimek','Vnesite priimek'],['email','Vnesite veljaven e-naslov'],['tel','Vnesite telefon']].forEach(([k,m])=>{const el=f.elements[k],bad=!el.value.trim()||(k==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));el.classList.toggle('err',bad);el.setAttribute('aria-invalid',bad);el.parentElement.querySelector('small').textContent=bad?m:'';if(bad&&ok)el.focus();if(bad)ok=false});
+  if(ok){F.step=4;renderFlow()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');if(a)setTopic(a.dataset.topic)});
+renderFlow();
+
+/* ---- gibanje ---- */
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,'.');
+function countUp(el){const n=+el.dataset.n,suf=el.dataset.s||'',t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(n*e))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const still=document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still&&'IntersectionObserver' in window){document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('vis','seen');el.querySelectorAll('[data-n]').forEach(countUp);
+    setTimeout(()=>{el.classList.remove('rv','vis');el.style.transitionDelay=''},1200)}),{threshold:.12});
+  document.querySelectorAll('section .sh,.ctile,#rail .card,#grid .card,.dpanel,.dock .in,.wgrid>*,.split>*,.pgrid>*,.proc,.pl,.ncard,.cgrid>*,.rvx').forEach(el=>{el.classList.add('rv');el.style.transitionDelay=Math.min([...el.parentElement.children].indexOf(el),5)*70+'ms';io.observe(el)});
+}
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;document.querySelector('header.site').classList.toggle('down',y>300&&y>ly);ly=y},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setCart(false)});
+
+/* ---- UX opombe ---- */
+$('#notesbtn').onclick=e=>{const on=document.body.classList.toggle('notes');e.currentTarget.setAttribute('aria-pressed',on)};
+
+/* ---- podstran ---- */
+
+const vm=document.getElementById('vmod'),vv=document.getElementById('vvid');
+document.getElementById('vplay').onclick=()=>{vm.classList.add('on');try{vv.play()}catch(e){}};
+const vclose=()=>{vm.classList.remove('on');vv.pause()};
+document.getElementById('vx').onclick=vclose;vm.addEventListener('click',e=>{if(e.target===vm)vclose()});addEventListener('keydown',e=>{if(e.key==='Escape')vclose()});
+const tl=document.getElementById('tl'),tim=()=>{const i=tl.querySelector('.im');if(i)tl.style.setProperty('--imh',i.offsetHeight+'px')};addEventListener('resize',tim);tim();
+
+setTopic('b2b');
+</script>
+</body>
+</html>
