@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:02,838
+1. Izberite B2B partner in kliknite Nadaljuj.
+
+2
+00:00:02,838 --> 00:00:07,371
+2. Vpišite ID za DDV z oznako države, na primer SI12345678, in kliknite Preveri podjetje.
+
+3
+00:00:07,371 --> 00:00:10,772
+3. Podatke podjetja izpolnimo sami iz baze VIES. Preverite jih.
+
+4
+00:00:10,772 --> 00:00:18,070
+4. Vpišite kontaktno osebo. Na ta e-naslov prejmete potrdilo.
+
+5
+00:00:18,070 --> 00:00:25,185
+5. Izberite geslo, potrdite pogoje in kliknite Registriraj B2B račun.
+
+6
+00:00:25,185 --> 00:00:35,949
+6. Račun je ustvarjen. Prodajni svetovalec vam uredi pogodbene cene.
