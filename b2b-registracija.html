@@ -1352,6 +1352,21 @@ body.notes .gal .ths i.ph2{display:grid}
 .i26-vodic .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.i26-vodic .vgrid .full{grid-column:1/-1}
 .i26-vodic .vs[data-s="2"]{transition:transform .6s var(--ease)}
 .i26-vodic .vp{position:relative;z-index:2;background:#fff;margin:-22px -26px 18px;padding:22px 26px 0}
+.i26-vodic .vweb{margin:-22px -26px;border-radius:0}
+.i26-vodic .vwh{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.i26-vodic .vlogo{font:700 18px 'Urbanist',sans-serif;letter-spacing:.04em}
+.i26-vodic .vsrch{flex:1;padding:8px 12px;border:1px solid var(--line-2);border-radius:7px;background:var(--s1);color:var(--muted)}
+.i26-vodic .vb2b{font-weight:600}
+.i26-vodic .vnav{display:flex;gap:18px;align-items:center;padding:10px 22px;border-bottom:1px solid var(--line);font-weight:500}
+.i26-vodic .vnav .vred{padding:6px 12px;border-radius:7px;background:var(--red);color:#fff}
+.i26-vodic .vnav [data-t].tap{color:var(--red)}
+.i26-vodic .vhero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;height:300px;padding:36px 22px;background:linear-gradient(90deg,rgba(17,19,23,.92),rgba(17,19,23,.55)),#2a2e35;color:#fff}
+.i26-vodic .vhero.lt{background:var(--s1);color:var(--ink)}
+.i26-vodic .vhero small{font:400 12px 'DM Mono',monospace;opacity:.75}
+.i26-vodic .vhero b{max-width:440px;font:600 28px/1.12 'Urbanist',sans-serif}
+.i26-vodic .vhero em{color:var(--red);font-style:normal}
+.i26-vodic .vhero .vbtn{margin:0}
+@media(max-width:640px){.i26-vodic .vweb{margin:-16px}.i26-vodic .vsrch{display:none}.i26-vodic .vnav{gap:10px;overflow:hidden;padding:10px 14px;white-space:nowrap}.i26-vodic .vhero b{font-size:22px}}
 .i26-vodic .vdone{padding:40px 0;text-align:center}
 .i26-vodic .vdone i{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#e7f4ee;color:#1c7c54;display:grid;place-items:center;font-size:26px;font-style:normal}
 .i26-vodic .vcur{position:absolute;left:60%;top:70%;z-index:5;width:22px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.5 1.2L16 21l-3 1.3-3.4-6.8L4 20z' fill='%2315171b' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;transition:left .9s var(--ease),top .9s var(--ease)}
@@ -1368,37 +1383,58 @@ body.notes .gal .ths i.ph2{display:grid}
 .i26-vodic .vnote{margin:0;padding:6px 20px 18px;color:var(--muted);font-size:13px}
 @media(max-width:640px){.i26-vodic .vp{margin:-16px -16px 14px;padding:16px 16px 0}.i26-vodic{padding:0}.i26-vodic .vd{max-height:100vh;border-radius:0}.i26-vodic .vz{height:470px;margin:12px;padding:16px;font-size:12px}.i26-vodic .vcards,.i26-vodic .vgrid{grid-template-columns:1fr}.i26-vodic .vcap{margin:12px;font-size:15px}.i26-vodic .vf{padding:12px}.i26-vodic .vnote{padding:4px 12px 14px}}
 @media(prefers-reduced-motion:reduce){.i26-vodic .vcur{transition:none}.i26-vodic .vs.on{animation:none}}
-.i26p.i26-reg__a .i26-vplay{display:flex!important;flex-direction:row!important;text-align:left;flex-direction:row;align-items:center;height:auto;min-height:72px;margin:0}
+.i26p.i26-reg__a .i26-vplay{display:flex;flex-direction:row;align-items:center;height:auto;min-height:72px;margin:0}
 .i26p.i26-reg__a .i26-vplay>span:last-child{display:block;flex:1}
 
-.i26-reg{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start}
+.rfsec{padding:28px 0 80px}
+.i26-reg{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;margin-top:20px}
 .i26-reg__a{position:sticky;top:140px;padding:32px;border-radius:16px;background:var(--s1)}
 .i26-reg__a h2{margin:6px 0 18px;font-size:clamp(26px,2.4vw,32px)}
-.i26-reg__a .cklist{margin:0 0 24px}
-.i26-reg__k{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.i26-reg__a .cklist{margin:0 0 20px}
+.i26-reg__k{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 .i26-reg__k h3{margin:0 0 14px;font-size:18px}
 .i26-reg__k ol{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:k}
 .i26-reg__k li{position:relative;padding-left:40px;counter-increment:k;font-size:14.5px;color:var(--ink-2)}
 .i26-reg__k li::before{content:counter(k);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 13px 'DM Mono',monospace}
 .i26-reg__k b{display:block;color:var(--ink);font-weight:600}
-.i26-reg__pom{margin:24px 0 0;font-size:14.5px;color:var(--ink-2)}
-.i26-reg__pom a{color:var(--ink);font-weight:600}
-.i26-vplay{display:flex!important;flex-direction:row!important;text-align:left;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink)}
+.i26-reg__pom{margin:22px 0 0;font-size:14.5px;color:var(--ink-2)}.i26-reg__pom a{color:var(--ink);font-weight:600}
+.i26-vplay{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
 .i26-vplay:hover{border-color:var(--ink);box-shadow:var(--sh)}
-.i26-vplay .pl{width:44px;height:44px;flex:none;border-radius:50%;background:var(--red);display:grid;place-items:center}
-.i26-vplay .pl svg{width:18px;height:18px;fill:#fff;margin-left:2px}
+.i26-vplay .vpl{width:44px;height:44px;flex:none;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.i26-vplay .vpl svg{width:18px;height:18px;fill:#fff;margin-left:2px}
 .i26-vplay b{display:block;font-weight:600}.i26-vplay small{color:var(--muted);font-size:13.5px}
-.i26-vodic.inl{position:static;inset:auto;z-index:auto;display:block;padding:0;background:none;backdrop-filter:none}
-.i26-vodic.inl .vd{width:100%;max-height:none;border:1px solid var(--line);box-shadow:var(--sh)}
-.i26-vodic .vlab{font:400 12.5px 'DM Mono',monospace;color:var(--muted)}
-.i26-vodic .vctl{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}.i26-vodic .vctl.red{color:#fff}
-.i26-vodic.inl .vz{height:460px}
-.vidw{max-width:980px}
-#video .sh{opacity:1!important;transform:none!important}
-.vidw video{display:block;width:100%;border-radius:16px;background:#111;box-shadow:var(--sh)}
-.vdl{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.i26-vvid{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+.rf{padding:32px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(21,23,27,.05),0 12px 32px rgba(21,23,27,.07)}
+.rf-p{display:flex;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.rf-p li{flex:1;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:3px solid var(--line);color:var(--muted);font-size:14px}
+.rf-p i{width:26px;height:26px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font:500 13px 'DM Mono',monospace;font-style:normal}
+.rf-p li.on{border-color:var(--red);color:var(--ink);font-weight:600}.rf-p li.on i{background:var(--red);color:#fff}
+.rf-p li.ok{border-color:var(--ink);color:var(--ink)}.rf-p li.ok i{background:var(--ink);color:#fff}
+.rf h2{font-size:clamp(26px,2.6vw,34px);margin:0 0 6px}.rf h3{font-size:18px;margin:26px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+.rf-sub{color:var(--ink-2);margin:0 0 22px}
+.rf-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.rf-card{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line-2);border-radius:12px;cursor:pointer}
+.rf-card input{position:absolute;opacity:0}.rf-card b{font:600 19px 'Urbanist',sans-serif}.rf-card span,.rf-card small{color:var(--ink-2);font-size:14.5px}.rf-card small{color:var(--muted)}
+.rf-card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.rf-w{width:100%}
+.rf-back{border:0;background:none;padding:0;margin:0 0 14px;font:500 14.5px 'DM Sans';text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rf-tog{display:flex;gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--s1);margin-bottom:20px;cursor:pointer;font-size:14.5px;color:var(--ink-2)}
+.rf-tog b{display:block;color:var(--ink)}.rf-tog input,.rf-c input{width:18px;height:18px;flex:none;accent-color:var(--ink);margin-top:2px}
+.rf-l,.rf-f>span{display:block;font-weight:500;font-size:14.5px;margin-bottom:6px}.rf i{color:var(--red);font-style:normal}
+.rf-vat>div{display:flex;gap:8px;flex-wrap:wrap}.rf-vat input{flex:1 1 220px}.rf-vat small{display:block;margin-top:6px;color:var(--muted);font-size:13.5px}
+.rf input:not([type=checkbox]):not([type=radio]){height:48px;padding:0 14px;border:1px solid var(--line-2);border-radius:8px;font-size:16px;width:100%}
+.rf-vat input{width:auto!important}
+.rf input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.rf-vat .btn{height:48px}
+.rf-ok{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#e7f4ee;color:#1c7c54;font-weight:500}
+.rf-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rf-f.full{grid-column:1/-1}
+.rf-c{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:14.5px;cursor:pointer}.rf-c a{text-decoration:underline}
+.rf-rest>.btn{margin-top:22px}
+.rf-done{text-align:center;padding:28px 0}.rf-ic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#e7f4ee;color:#1c7c54!important;display:grid;place-items:center;font-size:30px}
+.rf-note{margin:16px 0 0;color:var(--muted);font-size:13.5px}
+.rf-sw{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--ink-2)}.rf-sw a{color:var(--ink);font-weight:600}
 @media(max-width:991px){.i26-reg{grid-template-columns:minmax(0,1fr)}.i26-reg__a{position:static;padding:24px}}
-@media(max-width:640px){.i26-vodic.inl .vz{height:500px;margin:12px}}
+@media(max-width:640px){.rf{padding:20px 16px}.rf-cards,.rf-g{grid-template-columns:1fr}.rf-p li{font-size:12.5px;gap:6px}}
 
 </style>
 </head>
@@ -1751,21 +1787,70 @@ body.notes .gal .ths i.ph2{display:grid}
 </header>
 
 
-<main id="vsebina"><input id="dq" type="hidden" value=""><div id="dres" hidden></div><div id="dft" hidden></div>
-<div class="pgh"><div class="wrap">
-  <div class="crumbs"><a href="Irbis-new.html">Domov</a><i>/</i><a href="za-podjetja.html">Za podjetja</a><i>/</i><span>B2B registracija</span></div>
-  <div class="ey"><i></i>B2B registracija</div>
-  <h1>Odprite B2B račun v nekaj minutah</h1>
-  <p class="alead">Registracija poteka v treh korakih. Davčno številko preverimo v evropski bazi VIES, zato podatkov podjetja ni treba prepisovati.</p>
-</div></div>
-<section class="pgs"><div class="wrap">
-  <div class="i26-reg">
-    <div class="i26-reg__f">
-      <div class="i26-vodic inl" id="i26-vodic">
-        <div class="vd">
-          <div class="vh"><b>Tako poteka registracija</b><span class="vlab">Prikaz s primernimi podatki</span></div>
-          <div class="vz" id="i26-vz" aria-hidden="true">
+<main id="vsebina">
+<input id="dq" type="hidden" value=""><div id="dres" hidden></div><div id="dft" hidden></div>
+<section class="pgs rfsec"><div class="wrap"><div class="crumbs"><a href="Irbis-new.html">Domov</a><i>/</i><a href="za-podjetja.html">Za podjetja</a><i>/</i><span>B2B registracija</span></div>
+  <div class="i26-reg"><div class="i26-reg__f">
+<div class="rf" id="rf">
+  <ol class="rf-p"><li class="on" data-p="1"><i>1</i>Vrsta računa</li><li data-p="2"><i>2</i>Podatki</li><li data-p="3"><i>3</i>Zaključek</li></ol>
+  <div class="rf-s" data-s="1">
+    <h2>Ustvarite svoj račun</h2><p class="rf-sub">Izberite vrsto računa, ki najbolje ustreza vašemu načinu naročanja.</p>
+    <div class="rf-cards">
+      <label class="rf-card"><input type="radio" name="vrsta" value="kupec"><b>Kupec</b><span>Za fizične osebe in podjetja, ki naročajo občasno ali manjše količine.</span></label>
+      <label class="rf-card on"><input type="radio" name="vrsta" value="b2b" checked><b>B2B partner</b><span>Za podjetja z rednimi naročili, pogodbenimi popusti in dogovorjenimi plačilnimi pogoji.</span><small>Registracija je namenjena pravnim osebam.</small></label>
+    </div>
+    <button type="button" class="btn btn-ink btn-lg rf-w" data-go="2">Nadaljuj</button>
+  </div>
+  <div class="rf-s" data-s="2" hidden>
+    <button type="button" class="rf-back" data-go="1">Nazaj na izbiro računa</button>
+    <h2>Registracija B2B partnerja</h2><p class="rf-sub">Preverite davčno številko podjetja ali izjavite, da podjetje ni zavezanec za DDV.</p>
+    <label class="rf-tog"><input type="checkbox" id="rf-nz"><span><b>Podjetje ni zavezanec za DDV</b>Če podjetje nima ID za DDV, podatke vnesete ročno, preverjanje davčne številke ni potrebno.</span></label>
+    <div class="rf-vat"><span class="rf-l">ID za DDV <i>*</i></span><div><input id="rf-ddv" placeholder="SI12345678" autocomplete="off"><button type="button" class="btn btn-ink" id="rf-pr">Preveri podjetje</button></div><small>Vnesite oznako države in številko brez presledkov.</small><p class="rf-ok" hidden>Podjetje je bilo najdeno. Preverite predizpolnjene podatke.</p></div>
+    <div class="rf-rest" hidden>
+      <h3>Podatki podjetja</h3><div class="rf-g"><label class="rf-f full"><span>Naziv podjetja <i>*</i></span><input type="text" name="naziv" autocomplete="off"></label><label class="rf-f full"><span>Lokalna davčna številka <i>*</i></span><input type="text" name="davcna" autocomplete="off"></label><label class="rf-f full"><span>Naslov <i>*</i></span><input type="text" name="naslov" autocomplete="off"></label><label class="rf-f"><span>Poštna številka <i>*</i></span><input type="text" name="posta" autocomplete="off"></label><label class="rf-f"><span>Kraj <i>*</i></span><input type="text" name="kraj" autocomplete="off"></label></div>
+      <h3>Podatki kontaktne osebe</h3><div class="rf-g"><label class="rf-f"><span>Ime <i>*</i></span><input type="text" name="ime" autocomplete="off"></label><label class="rf-f"><span>Priimek <i>*</i></span><input type="text" name="priimek" autocomplete="off"></label><label class="rf-f"><span>E-poštni naslov <i>*</i></span><input type="email" name="mail" autocomplete="off"></label><label class="rf-f"><span>Ponovite e-poštni naslov <i>*</i></span><input type="email" name="mail2" autocomplete="off"></label><label class="rf-f full"><span>Telefonska številka <i>*</i></span><input type="tel" name="tel" autocomplete="off"></label></div>
+      <h3>Prijavni podatki</h3><div class="rf-g"><label class="rf-f"><span>Geslo <i>*</i></span><input type="password" name="g1" autocomplete="off"></label><label class="rf-f"><span>Ponovite geslo <i>*</i></span><input type="password" name="g2" autocomplete="off"></label></div>
+      <label class="rf-c"><input type="checkbox"><span>Strinjam se s <a href="#">politiko zasebnosti</a></span></label>
+      <label class="rf-c"><input type="checkbox"><span>Strinjam se s <a href="#">splošnimi pogoji trgovine</a></span></label>
+      <button type="button" class="btn btn-red btn-lg rf-w" data-go="3">Registriraj B2B račun</button>
+    </div>
+  </div>
+  <div class="rf-s rf-done" data-s="3" hidden>
+    <i class="rf-ic">✓</i><h2>B2B račun je ustvarjen</h2><p class="rf-sub">Uspešno ste se registrirali kot B2B partner. Podatke o računu smo poslali na vaš e-poštni naslov.</p>
+    <a class="btn btn-ink btn-lg" href="b2b-portal.html">Moj račun</a>
+    <p class="rf-note">To je predogled: nič se ni poslalo in račun ni ustvarjen.</p>
+  </div>
+  <p class="rf-sw">Ste že registrirani? <a href="b2b-portal.html">Prijavite se</a></p>
+</div></div><aside class="i26-reg__a">
+<div class="ey"><i></i>B2B partner</div>
+<h2>Pogodbene cene in naročanje <em>v nekaj klikih</em></h2>
+<ul class="cklist">
+  <li><svg class="i"><use href="#check"/></svg><span>Vaše pogodbene cene in plačilni pogoji pri vsakem izdelku</span></li>
+  <li><svg class="i"><use href="#check"/></svg><span>B2B portal z zgodovino naročil in dokumenti</span></li>
+  <li><svg class="i"><use href="#check"/></svg><span>Osebni prodajni svetovalec</span></li>
+  <li><svg class="i"><use href="#check"/></svg><span>Dozirni sistemi v brezplačni uporabi</span></li>
+</ul>
+<button type="button" class="i26-vplay" data-vodic-odpri><span class="vpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b>Poglejte, kako poteka</b><small>Prikaz registracije, 1 minuta</small></span></button>
+<a class="i26-vvid" href="navodila/irbis-b2b-registracija.mp4" target="_blank" rel="noopener">Video navodila za e-pošto (MP4, s podnapisi)</a> · <a class="i26-vvid" href="navodila/navodila-b2b-registracija.md" target="_blank" rel="noopener">Pisna navodila</a>
+<div class="i26-reg__k">
+  <h3>Kaj se zgodi po oddaji</h3>
+  <ol>
+    <li><b>Preverimo podjetje</b><span>Davčno številko preverimo v evropski bazi VIES in podatke podjetja izpolnimo sami.</span></li>
+    <li><b>Račun je ustvarjen</b><span>Potrdilo prejmete po e-pošti in se takoj lahko prijavite.</span></li>
+    <li><b>Nastavimo vaše pogoje</b><span>Prodajni svetovalec vam uredi pogodbene cene in plačilne pogoje.</span></li>
+  </ol>
+</div>
+<p class="i26-reg__pom">Pomoč pri registraciji: <a href="tel:+38640164760">040 164 760</a></p>
+
+</aside></div>
+</div></section>
+<div class="i26-vodic" id="i26-vodic" role="dialog" aria-modal="true" aria-label="Kako poteka B2B registracija" hidden>
+  <div class="vd">
+    <div class="vh"><b>Kako poteka B2B registracija</b><button type="button" class="vx" data-vodic-zapri aria-label="Zapri">×</button></div>
+    <div class="vz" id="i26-vz" aria-hidden="true">
       <div class="vp"><span class="vn" data-p="1"><i>1</i>Vrsta računa</span><span class="vn" data-p="2"><i>2</i>Podatki</span><span class="vn" data-p="3"><i>3</i>Zaključek</span></div>
+      <div class="vs" data-s="-1"><div class="vweb"><div class="vwh"><span class="vlogo">IRBIS</span><span class="vsrch">Iščite po imenu ali šifri izdelka</span><span class="vb2b">B2B prijava</span></div><div class="vnav"><span class="vred">Izdelki</span><span>Rešitve</span><span data-t="zapod">Za podjetja</span><span>Proizvodnja</span><span>Kontakt</span></div><div class="vhero"><small>irbis.si</small><b>Profesionalna čistila neposredno od <em>proizvajalca</em></b><span class="vbtn red">Nakupujte zdaj</span></div></div></div>
+      <div class="vs" data-s="0"><div class="vweb"><div class="vwh"><span class="vlogo">IRBIS</span><span class="vsrch">Iščite po imenu ali šifri izdelka</span><span class="vb2b">B2B prijava</span></div><div class="vnav"><span class="vred">Izdelki</span><span>Rešitve</span><span data-t="zapod">Za podjetja</span><span>Proizvodnja</span><span>Kontakt</span></div><div class="vhero lt"><small>Za podjetja</small><b>Profesionalna higiena. Manj stroškov. <em>Več časa za vaše delo.</em></b><span class="vbtn red" data-t="ustvari">Ustvarite B2B račun</span></div></div></div>
       <div class="vs" data-s="1">
         <h4>Ustvarite svoj račun</h4><p class="vsub">Izberite vrsto računa, ki najbolje ustreza vašemu načinu naročanja.</p>
         <div class="vcards"><div class="vcard on" data-t="kupec"><b>Kupec</b><span>Za fizične osebe in občasna naročila.</span></div><div class="vcard" data-t="b2b"><b>B2B partner</b><span>Za podjetja z rednimi naročili in pogodbenimi popusti.</span></div></div>
@@ -1792,9 +1877,11 @@ body.notes .gal .ths i.ph2{display:grid}
       </div>
       <span class="vcur"></span>
     </div>
-          <div class="vcap" aria-live="polite"><span class="vk"></span><p></p></div>
-          <div class="vf"><button type="button" class="vctl" data-vodic-ponovi>Znova</button><div class="vbar"><i></i></div><a class="vctl red" href="#video">Poglejte video</a></div>
-          <template id="i26-vodic-napisi">
+    <div class="vcap" aria-live="polite"><span class="vk"></span><p></p></div>
+    <div class="vf"><button type="button" class="vctl" data-vodic-ponovi>Znova</button><div class="vbar"><i></i></div><button type="button" class="vctl red" data-vodic-zapri>Začnite registracijo</button></div>
+    <template id="i26-vodic-napisi">
+      <p>Na irbis.si v glavnem meniju kliknite <b>Za podjetja</b>.</p>
+      <p>Kliknite <b>Ustvarite B2B račun</b>. Odpre se registracija.</p>
       <p>Izberite <b>B2B partner</b> in kliknite <b>Nadaljuj</b>.</p>
       <p>Vpišite <b>ID za DDV</b> z oznako države, na primer SI12345678, in kliknite <b>Preveri podjetje</b>.</p>
       <p>Podatke podjetja izpolnimo sami iz baze VIES. Preverite jih.</p>
@@ -1802,37 +1889,10 @@ body.notes .gal .ths i.ph2{display:grid}
       <p>Izberite geslo, potrdite pogoje in kliknite <b>Registriraj B2B račun</b>.</p>
       <p>Račun je ustvarjen. Prodajni svetovalec vam uredi pogodbene cene.</p>
     </template>
-        </div>
-      </div>
-    </div>
-    <aside class="i26-reg__a">
-<div class="ey"><i></i>B2B partner</div>
-<h2>Pogodbene cene in naročanje <em>v nekaj klikih</em></h2>
-<ul class="cklist">
-  <li><svg class="i"><use href="#check"/></svg><span>Vaše pogodbene cene in plačilni pogoji pri vsakem izdelku</span></li>
-  <li><svg class="i"><use href="#check"/></svg><span>B2B portal z zgodovino naročil in dokumenti</span></li>
-  <li><svg class="i"><use href="#check"/></svg><span>Osebni prodajni svetovalec</span></li>
-  <li><svg class="i"><use href="#check"/></svg><span>Dozirni sistemi v brezplačni uporabi</span></li>
-</ul>
-<a class="i26-vplay" href="#video"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b>Poglejte, kako poteka</b><small>Video z napisi, 36 sekund</small></span></a>
-<div class="i26-reg__k">
-  <h3>Kaj se zgodi po oddaji</h3>
-  <ol>
-    <li><b>Preverimo podjetje</b><span>Davčno številko preverimo v evropski bazi VIES in podatke podjetja izpolnimo sami.</span></li>
-    <li><b>Račun je ustvarjen</b><span>Potrdilo prejmete po e-pošti in se takoj lahko prijavite.</span></li>
-    <li><b>Nastavimo vaše pogoje</b><span>Prodajni svetovalec vam uredi pogodbene cene in plačilne pogoje.</span></li>
-  </ol>
-</div>
-<p class="i26-reg__pom">Pomoč pri registraciji: <a href="tel:+38640164760">040 164 760</a></p>
-
-</aside>
+    <p class="vnote">Prikaz s primernimi podatki. Če podjetje ni zavezanec za DDV, odkljukajte polje in podatke vpišite ročno.</p>
   </div>
-</div></section>
-<section class="pgs" id="video" style="background:var(--s1);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="sh vsh" style="margin-bottom:24px"><div><div class="ey"><i></i>Video navodila</div><h2>Registracija korak za korakom</h2><p>Za e-pošto strankam, YouTube ali stran s pomočjo. Podnapisi so v slovenščini.</p></div></div>
-  <div class="vidw"><video controls preload="metadata" playsinline poster="navodila/irbis-b2b-registracija.jpg"><source src="navodila/irbis-b2b-registracija.mp4" type="video/mp4"><track kind="subtitles" srclang="sl" label="Slovenščina" src="navodila/irbis-b2b-registracija.sl.vtt" default></video>
-  <div class="vdl"><a class="btn btn-ink" href="navodila/irbis-b2b-registracija.mp4" download>Prenesi video (MP4)</a><a class="btn btn-line" href="navodila/irbis-b2b-registracija.sl.srt" download>Podnapisi (SRT, za YouTube)</a></div></div>
-</div></section>
+</div>
+
 <section class="contact" id="povprasevanje">
   <div class="wrap">
         <div class="cgrid">
@@ -2210,6 +2270,7 @@ setTopic('b2b');
 (() => {
 	const box = document.getElementById('i26-vodic');
 	if (!box) return;
+	document.body.appendChild(box);
 	const z = box.querySelector('#i26-vz'), cur = z.querySelector('.vcur'), cap = box.querySelector('.vcap p'), num = box.querySelector('.vk'), bar = box.querySelector('.vbar i');
 	const texts = [...box.querySelector('#i26-vodic-napisi').content.querySelectorAll('p')].map((p) => p.innerHTML);
 	const q = (s) => z.querySelector(s);
@@ -2238,9 +2299,10 @@ setTopic('b2b');
 		for (const ch of el.dataset.val) { el.textContent += ch; await wait(55, id); }
 		el.classList.remove('foc');
 	};
-	const step = (n, total = 6) => { num.textContent = n; cap.innerHTML = texts[n - 1] || ''; bar.style.transition = 'none'; bar.style.width = ((n - 1) / total) * 100 + '%'; };
+	const step = (n, total = 8) => { num.textContent = n; cap.innerHTML = texts[n - 1] || ''; bar.style.transition = 'none'; bar.style.width = ((n - 1) / total) * 100 + '%'; };
 	const page = (s) => {
 		z.querySelectorAll('.vs').forEach((v) => v.classList.toggle('on', +v.dataset.s === s));
+		q('.vp').style.display = s < 1 ? 'none' : '';
 		z.querySelectorAll('.vn').forEach((v) => { v.classList.toggle('on', +v.dataset.p === s); v.classList.toggle('ok', +v.dataset.p < s); });
 	};
 	const reset = () => {
@@ -2251,38 +2313,57 @@ setTopic('b2b');
 		q('.vok').hidden = true; q('.vrest').hidden = true; q('.vs[data-s="2"]').style.transform = '';
 		q('[data-t=preveri]').textContent = 'Preveri podjetje';
 		cur.style.left = '70%'; cur.style.top = '80%';
-		page(1);
+		page(-1);
 	};
 	const play = async () => {
 		const id = ++run;
 		reset();
 		try {
-			step(1); await wait(700, id);
+			step(1); await wait(2200, id);
+			await click(q('.vs[data-s="-1"] [data-t=zapod]'), id); page(0);
+			step(2); await wait(2000, id);
+			await click(q('[data-t=ustvari]'), id); page(1);
+			step(3); await wait(1500, id);
 			await click(q('.vcard[data-t=b2b]'), id);
 			z.querySelectorAll('.vcard').forEach((e) => e.classList.toggle('on', e.dataset.t === 'b2b'));
 			await wait(400, id); await click(q('[data-t=naprej]'), id); page(2);
-			step(2); await wait(600, id);
+			step(4); await wait(600, id);
 			await type(q('[data-t=ddv]'), id);
 			await click(q('[data-t=preveri]'), id);
 			q('[data-t=preveri]').textContent = 'Preverjamo …'; await wait(1100, id); q('[data-t=preveri]').textContent = 'Preveri podjetje';
 			q('.vok').hidden = false; q('.vrest').hidden = false;
-			step(3);
+			step(5);
 			for (const e of z.querySelectorAll('[data-v]')) { e.textContent = e.dataset.v; await wait(260, id); }
 			await move(q('[data-v]'), id); await wait(1400, id);
-			step(4);
+			step(6);
 			for (const t of ['ime', 'priimek', 'mail', 'tel']) await type(q(`[data-t=${t}]`), id);
-			step(5);
+			step(7);
 			for (const t of ['geslo', 'geslo2']) await type(q(`[data-t=${t}]`), id);
 			await click(q('[data-t=pogoji] i'), id); q('[data-t=pogoji]').classList.add('on');
 			await wait(300, id); await click(q('[data-t=oddaj]'), id); await wait(500, id);
-			page(3); step(6); bar.style.transition = 'width .6s'; bar.style.width = '100%';
+			page(3); step(8); bar.style.transition = 'width .6s'; bar.style.width = '100%';
 			cur.style.left = '85%'; cur.style.top = '85%';
 		} catch (e) { /* prekinjeno */ }
 	};
-	let seen = false;
-	const loop = async () => { const id = run + 1; await play(); if (id === run) setTimeout(() => { if (id === run) loop(); }, 3500); };
-	new IntersectionObserver((es) => { if (es[0].isIntersecting && !seen) { seen = true; loop(); } }, { threshold: 0.35 }).observe(box);
-	document.addEventListener('click', (e) => { if (e.target.closest('[data-vodic-ponovi]')) loop(); });
+	const open = () => { last = document.activeElement; box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.vx').focus(); play(); };
+	const close = () => { run++; box.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
+	document.addEventListener('click', (e) => {
+		if (e.target.closest('[data-vodic-odpri]')) open();
+		else if (e.target.closest('[data-vodic-zapri]') || e.target === box) close();
+		else if (e.target.closest('[data-vodic-ponovi]')) play();
+	});
+	document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+	if (/[?&]vodic=1/.test(location.search)) open();
+})();
+
+(()=>{const f=document.getElementById('rf');if(!f)return;
+const go=n=>{f.querySelectorAll('.rf-s').forEach(s=>s.hidden=+s.dataset.s!==n);f.querySelectorAll('.rf-p li').forEach(l=>{l.classList.toggle('on',+l.dataset.p===n);l.classList.toggle('ok',+l.dataset.p<n)});f.querySelector('.rf-sw').hidden=n===3;f.scrollIntoView({behavior:'smooth',block:'start'})};
+f.addEventListener('change',e=>{if(e.target.name==='vrsta')f.querySelectorAll('.rf-card').forEach(c=>c.classList.toggle('on',c.contains(e.target)));
+ if(e.target.id==='rf-nz'){const on=e.target.checked;f.querySelector('.rf-vat').hidden=on;f.querySelector('.rf-rest').hidden=!on&&f.querySelector('.rf-ok').hidden}});
+f.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);
+ if(e.target.id==='rf-pr'){const b=e.target,v=f.querySelector('#rf-ddv');if(!/^[A-Z]{2}[0-9A-Z]{8,12}$/i.test(v.value.trim())){v.focus();v.style.borderColor='var(--red)';return}
+  b.textContent='Preverjamo …';setTimeout(()=>{b.textContent='Preveri podjetje';f.querySelector('.rf-ok').hidden=false;f.querySelector('.rf-rest').hidden=false;
+  [['naziv','VZOREC d.o.o.'],['davcna',v.value.replace(/^[A-Z]{2}/i,'')],['naslov','Vilharjeva cesta 40'],['posta','6250'],['kraj','Ilirska Bistrica']].forEach(([n,x])=>f.querySelector(`[name=${n}]`).value=x)},900)}});
 })();
 
 </script>
